@@ -13,6 +13,7 @@
 ## Featured Projects
 
 - **[JigSight](https://jigsight-preview.pmkimaru95.workers.dev/)** — WebAR assembly-guide platform that turns CAD models into step-by-step, marker-anchored instructions.
+  `TypeScript` · `React` · `Three.js` · `WebAR`
 - **[FundiSwift](https://fundiswift.co.ke)** — Service marketplace connecting customers with skilled professionals.  
   `Flutter` · `Laravel` · `Firebase` · `Google Maps`
 - **[Apex Heights Suites](https://apex-heights-preview.vercel.app)** — Mobile-first real estate preview with interactive property exploration and sign-to-phone digital walkthrough.  
