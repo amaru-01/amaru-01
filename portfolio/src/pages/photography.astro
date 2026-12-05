@@ -2,6 +2,7 @@
 import Base from '../layouts/Base.astro';
 import PageHeading from '../components/PageHeading.astro';
 import Figure from '../components/Figure.astro';
+import Lightbox from '../components/Lightbox.astro';
 import Arrow from '../components/Arrow.astro';
 import { site } from '../lib/site';
 import { getProjectsByCategory } from '../lib/sanity';
@@ -15,7 +16,7 @@ const photos = await getProjectsByCategory('photography');
       <div class="wall">
         {photos.map((p, i) => (
           <div class="item">
-            <Figure image={p.coverImage} title={p.title} no={i + 1} sizes="(min-width: 900px) 45vw, 100vw" eager={i < 2} framed />
+            <Figure image={p.coverImage} title={p.title} no={i + 1} description={p.summary} width={800} sizes="(min-width: 1024px) 24rem, (min-width: 640px) 45vw, 100vw" eager={i < 2} framed uniform lightbox />
           </div>
         ))}
       </div>
@@ -25,12 +26,18 @@ const photos = await getProjectsByCategory('photography');
       <a class="arch arch-primary" href={site.photographyUrl} rel="noopener">Visit T.C.O.A Photography <Arrow dir="out" /></a>
     </div>
   </div>
+  <Lightbox />
 </Base>
 
 <style>
-  .wall { columns: 1; column-gap: 2.5rem; }
-  @media (min-width: 900px) { .wall { columns: 2; } }
-  .item { break-inside: avoid; margin-bottom: 3rem; }
+  .wall { display: grid; gap: 3rem 1.5rem; grid-template-columns: minmax(0, 1fr); align-items: start; }
+  @media (min-width: 640px) {
+    .wall { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 3rem 2rem; }
+  }
+  @media (min-width: 1024px) {
+    .wall { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  }
+  .item { min-width: 0; }
   .out { margin-top: 3rem; border-top: 1px solid var(--rule); padding-top: 2rem; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 1.5rem; }
   .out .display { font-size: clamp(2rem, 4vw, 3rem); }
 </style>
