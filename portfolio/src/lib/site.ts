@@ -6,7 +6,7 @@ export const site = {
   description:
     'Portfolio of Paul Kimaru (Amaru): full-stack and mobile development, AI integration, 2D and 3D design, and photography from Nairobi.',
   email: 'pmkimaru95@gmail.com',
-  photographyUrl: 'https://tcoaphotography.netlify.app',
+  photographyUrl: 'https://tcoaphotography.pmkimaru95.workers.dev',
   github: 'https://github.com/amaru-01',
   linkedin: 'https://www.linkedin.com/in/paul-mwangi-7810b111b',
   // Put the CV at public/cv.pdf and set this to '/cv.pdf' to show "Download CV" links.

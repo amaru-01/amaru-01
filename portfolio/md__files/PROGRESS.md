@@ -4,7 +4,7 @@ _Last updated: 2026-11-10_
 
 **Live site:** https://paul-kimaru-portfolio.netlify.app
 **Studio (CMS):** https://paul-kimaru.sanity.studio/
-**Photography site:** https://tcoaphotography.netlify.app
+**Photography site:** https://tcoaphotography.pmkimaru95.workers.dev
 **Repo:** https://github.com/amaru-01/amaru-01 (website lives in `portfolio/`)
 
 ---

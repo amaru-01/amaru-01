@@ -6,7 +6,7 @@ A fast, responsive personal portfolio covering **computer science**, **2D and 3D
 |---|---|
 | **Live site** | https://paul-kimaru-portfolio.netlify.app |
 | **Content dashboard (Studio)** | https://paul-kimaru.sanity.studio/ (sign-in required) |
-| **Photography site (separate project)** | https://tcoaphotography.netlify.app |
+| **Photography site (separate project)** | https://tcoaphotography.pmkimaru95.workers.dev |
 | **Source** | https://github.com/amaru-01/amaru-01 (website is in `portfolio/`) |
 
 ---

@@ -34,7 +34,7 @@ A developer who is also a working designer and photographer: the projects are en
 
 ## Brand Commitments
 
-- Name: Paul Kimaru, nickname Amaru. Photography brand: T.C.O.A Photography (tcoaphotography.netlify.app).
+- Name: Paul Kimaru, nickname Amaru. Photography brand: T.C.O.A Photography (tcoaphotography.pmkimaru95.workers.dev).
 - The owner chose a "quiet gallery" register for the redesign: the work at large scale on a neutral ground with almost no interface around it. Explicitly rejected: glassmorphism, blurred colour blobs, gradient text, generic SaaS-landing look.
 
 ## Evidence on Hand
