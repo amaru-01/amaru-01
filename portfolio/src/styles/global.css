@@ -130,5 +130,23 @@ a { color: inherit; text-decoration-thickness: 1px; text-underline-offset: .22em
 @keyframes crease { to { stroke-dashoffset: 0; } }
 @keyframes rise { to { opacity: 1; transform: none; } }
 
+/* Page change: a short cross-fade with the header held still */
+@media (prefers-reduced-motion: no-preference) {
+  @view-transition { navigation: auto; }
+  .site-header { view-transition-name: site-header; }
+}
+::view-transition-old(root) { animation-duration: .15s; }
+::view-transition-new(root) { animation-duration: .3s; }
+
+/* Photo viewer: the thumbnail grows into the picture and returns, faster on the way out */
+.photo-vt .site-header { view-transition-name: none; } /* a named header would paint above the viewer */
+::view-transition-group(photo) { animation-duration: .3s; animation-timing-function: var(--ease-out); }
+::view-transition-old(photo),
+::view-transition-new(photo) { height: 100%; object-fit: cover; animation-duration: .3s; }
+.photo-vt-close::view-transition-group(photo),
+.photo-vt-close::view-transition-old(photo),
+.photo-vt-close::view-transition-new(photo),
+.photo-vt-close::view-transition-new(root) { animation-duration: .2s; }
+
 .wrap { width: 100%; max-width: 84rem; margin-inline: auto; padding-inline: 1.25rem; }
 @media (min-width: 640px) { .wrap { padding-inline: 2.5rem; } }

@@ -250,11 +250,11 @@ Also check both `/design/` pieces, 375x667, and 667x375 with a long description 
 **Interfaces:**
 - Consumes: the viewer layout from Task 4.
 
-- [ ] **Step 1: Page cross-fade**
+- [x] **Step 1: Page cross-fade**
 
 Inside `prefers-reduced-motion: no-preference`, add `@view-transition { navigation: auto; }`. Old root fades out in 150ms, new in 300ms. Give `.site-header` `view-transition-name: site-header` so it stays still.
 
-- [ ] **Step 2: Thumbnail grows into the viewer**
+- [x] **Step 2: Thumbnail grows into the viewer**
 
 - Only when `document.startViewTransition` exists and motion is allowed. Otherwise keep today's instant behaviour.
 - Name the thumbnail `photo`, then move the name to the viewer image inside the callback. Never have two elements with that name at once.
@@ -264,12 +264,12 @@ Inside `prefers-reduced-motion: no-preference`, add `@view-transition { navigati
 - Global styles: `::view-transition-old(photo), ::view-transition-new(photo) { height: 100%; object-fit: cover; }`. Open 300ms, close 200ms.
 - Previous and next: `image.animate` opacity 0 to 1 over 150ms.
 
-- [ ] **Step 3: Verify**
+- [x] **Step 3: Verify**
 
 Check open and close in the browser. Press Escape twice quickly and hold the right arrow during open.
 Expected: viewer closed or open consistently, `document.documentElement.style.overflow === ''` after close, no element left with `view-transition-name: photo`, no console errors. Then run `document.startViewTransition = undefined` in the console and confirm the viewer still works. With reduced motion emulated, nothing moves.
 
-- [ ] **Step 4: Run `npx astro check && npm run build`, then commit**
+- [x] **Step 4: Run `npx astro check && npm run build`, then commit**
 
 `feat(portfolio): cross-fade pages and grow photos into the viewer`
 

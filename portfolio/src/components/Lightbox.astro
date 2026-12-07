@@ -56,6 +56,45 @@
     const nextButton = dialog.querySelector<HTMLButtonElement>('[data-lightbox-next]')!;
     let current = 0;
     let lastTrigger: HTMLAnchorElement | null = null;
+    let shown = 0; // counts photo changes, so a late full-size swap can tell it is stale
+    let latest = 0; // counts view transitions; only the newest one names and cleans up
+    let morphing = false;
+    let closing = false;
+
+    const root = document.documentElement;
+    const motion = window.matchMedia('(prefers-reduced-motion: no-preference)');
+    const canMorph = () => typeof document.startViewTransition === 'function' && motion.matches;
+    const thumb = (index: number) => triggers[index].querySelector('img');
+    const onScreen = (el: Element) => {
+      const box = el.getBoundingClientRect();
+      return box.bottom > 0 && box.top < window.innerHeight && box.right > 0 && box.left < window.innerWidth;
+    };
+    // never two elements named "photo": clear them all before naming one
+    const name = (el: HTMLElement | null) => {
+      [image, ...triggers.map((_, i) => thumb(i))].forEach((img) => img?.style.removeProperty('view-transition-name'));
+      el?.style.setProperty('view-transition-name', 'photo');
+    };
+
+    const morph = (from: HTMLElement | null, to: HTMLElement | null, update: () => void) => {
+      const id = ++latest;
+      morphing = true;
+      root.classList.add('photo-vt');
+      root.classList.toggle('photo-vt-close', closing);
+      name(from);
+      const transition = document.startViewTransition(() => {
+        name(null);
+        update();
+        if (id === latest) name(to);
+      });
+      transition.ready.catch(() => {}); // a newer transition may skip this one
+      transition.finished.finally(() => {
+        if (id !== latest) return;
+        morphing = false;
+        name(null);
+        root.classList.remove('photo-vt', 'photo-vt-close');
+      });
+      return transition;
+    };
 
     const preload = (src: string) => {
       if (!src) return;
@@ -63,13 +102,14 @@
       preloader.src = src;
     };
 
-    const show = (index: number) => {
+    const show = (index: number, src?: string) => {
       current = (index + items.length) % items.length;
       const item = items[current];
       // set before the image loads, so the layout never jumps
       dialog.dataset.orient = item.ratio < 1 ? 'portrait' : 'landscape';
       dialog.style.setProperty('--ratio', String(item.ratio));
-      image.src = item.src;
+      image.src = src ?? item.src;
+      shown++;
       image.alt = item.alt || item.title;
       count.textContent = `${current + 1} / ${items.length}`;
       title.textContent = item.title;
@@ -83,10 +123,42 @@
 
     const open = (index: number, trigger: HTMLAnchorElement) => {
       lastTrigger = trigger;
-      show(index);
-      if (!dialog.open) dialog.showModal();
-      document.documentElement.style.overflow = 'hidden';
-      closeButton.focus();
+      closing = false;
+      const reveal = (src?: string) => {
+        show(index, src);
+        if (!dialog.open) dialog.showModal();
+        root.style.overflow = 'hidden';
+        closeButton.focus();
+      };
+      const small = thumb(index);
+      // start from the already loaded thumbnail so the transition never waits on the full-size file
+      const preview = small?.currentSrc;
+      if (!canMorph() || !small || !preview) { reveal(); return; }
+      let revealed = 0;
+      morph(small, image, () => { reveal(preview); revealed = shown; }).finished.then(async () => {
+        const full = new Image();
+        full.src = items[index].src;
+        await full.decode().catch(() => {});
+        if (revealed === shown) image.src = items[index].src;
+      });
+    };
+
+    const close = () => {
+      if (!dialog.open || closing) return;
+      if (!canMorph()) { dialog.close(); return; }
+      closing = true;
+      const small = thumb(current);
+      const target = small && onScreen(small) ? small : null;
+      morph(target ? image : null, target, () => {
+        dialog.close();
+        root.style.overflow = '';
+      });
+    };
+
+    const step = (delta: number) => {
+      if (items.length < 2) return;
+      show(current + delta);
+      if (motion.matches) image.animate([{ opacity: 0 }, { opacity: 1 }], 150);
     };
 
     triggers.forEach((trigger, index) => {
@@ -96,19 +168,27 @@
       });
     });
 
-    prevButton.addEventListener('click', () => show(current - 1));
-    nextButton.addEventListener('click', () => show(current + 1));
-    closeButton.addEventListener('click', () => dialog.close());
+    prevButton.addEventListener('click', () => step(-1));
+    nextButton.addEventListener('click', () => step(1));
+    closeButton.addEventListener('click', close);
     dialog.addEventListener('click', (event) => {
       const target = event.target as Element;
-      if (target === dialog || target.hasAttribute('data-lightbox-backdrop')) dialog.close();
+      if (target === dialog || target.hasAttribute('data-lightbox-backdrop')) close();
     });
     dialog.addEventListener('keydown', (event) => {
-      if (event.key === 'ArrowLeft') show(current - 1);
-      if (event.key === 'ArrowRight') show(current + 1);
+      if (event.key === 'ArrowLeft') step(-1);
+      if (event.key === 'ArrowRight') step(1);
+    });
+    // Escape: animate the close; a second press while closing falls through to the native close
+    dialog.addEventListener('cancel', (event) => {
+      if (!canMorph() || closing || !event.cancelable) return;
+      event.preventDefault();
+      close();
     });
     dialog.addEventListener('close', () => {
-      document.documentElement.style.overflow = '';
+      closing = false;
+      root.style.overflow = '';
+      if (!morphing) name(null);
       lastTrigger?.focus();
       lastTrigger = null;
     });
