@@ -148,5 +148,12 @@ a { color: inherit; text-decoration-thickness: 1px; text-underline-offset: .22em
 .photo-vt-close::view-transition-new(photo),
 .photo-vt-close::view-transition-new(root) { animation-duration: .2s; }
 
+/* Scroll reveals (src/scripts/reveal.ts): rules wipe in along the curve, images unfold from the top */
+[data-draw].pending { clip-path: inset(-10px 100% -10px 0); }
+[data-draw].pending.in { clip-path: inset(-10px -10px -10px 0); transition: clip-path .6s var(--ease-out); }
+[data-unfold].pending { clip-path: ellipse(140% 0% at 50% 0%); }
+[data-unfold].pending.in { clip-path: ellipse(140% 170% at 50% 0%); transition: clip-path .6s var(--ease-out), opacity .3s; }
+@media print { [data-draw].pending, [data-unfold].pending { clip-path: none; } }
+
 .wrap { width: 100%; max-width: 84rem; margin-inline: auto; padding-inline: 1.25rem; }
 @media (min-width: 640px) { .wrap { padding-inline: 2.5rem; } }

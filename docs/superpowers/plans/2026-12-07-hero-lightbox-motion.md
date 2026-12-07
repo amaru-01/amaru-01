@@ -285,14 +285,14 @@ Expected: viewer closed or open consistently, `document.documentElement.style.ov
 **Interfaces:**
 - Produces: `data-draw` on a rule's `<path pathLength="1">`; `data-unfold` on figure images. Script adds `.pending`, then `.in`.
 
-- [ ] **Step 1: Write the script**
+- [x] **Step 1: Write the script**
 
 - Do nothing when reduced motion is on or `IntersectionObserver` is missing.
 - Add `.pending` only to elements whose top is below `window.innerHeight` at load. Anything already visible stays untouched.
 - When seen, add `.in` once and stop observing. Delay is `Math.min(i * 70, 200)` ms, where `i` is the index within the same observer batch.
 - Remove both classes when the transition ends, so no clip stays behind.
 
-- [ ] **Step 2: Style the two reveals**
+- [x] **Step 2: Style the two reveals**
 
 - Draw: `stroke-dasharray: 1; stroke-dashoffset: 1` to `0` over 600ms.
 - Unfold: `clip-path: ellipse(140% 0% at 50% 0%)` to `ellipse(140% 170% at 50% 0%)` over 600ms. Keep the existing hover opacity transition.
@@ -300,11 +300,11 @@ Expected: viewer closed or open consistently, `document.documentElement.style.ov
 
 The page-heading arc already draws on load; leave it.
 
-- [ ] **Step 3: Verify**
+- [x] **Step 3: Verify**
 
 Scroll `/`, `/photography/`, `/design/` and one project page: each reveal plays once. Jump to the bottom with End, then scroll up: nothing stays blank. Load `/design/` in a context with `javaScriptEnabled: false` (`browser_run_code_unsafe`): all images and rules visible.
 
-- [ ] **Step 4: Run `npx astro check && npm run build`, then commit**
+- [x] **Step 4: Run `npx astro check && npm run build`, then commit**
 
 `feat(portfolio): draw rules and unfold images on scroll`
 
