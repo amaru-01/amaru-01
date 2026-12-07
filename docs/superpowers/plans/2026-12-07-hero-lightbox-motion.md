@@ -215,11 +215,11 @@ Expected: `git status` shows no `contribution-days.json`.
 **Interfaces:**
 - Produces: `data-lightbox-ratio` on each trigger (`imgRatio(image)`, the real ratio, not the 4:3 thumbnail crop); `data-orient="portrait" | "landscape"` and `--ratio` on the dialog.
 
-- [ ] **Step 1: Pass the ratio and set orientation**
+- [x] **Step 1: Pass the ratio and set orientation**
 
 Portrait means ratio below 1. Square or unknown ratio is landscape.
 
-- [ ] **Step 2: Restyle the viewer**
+- [x] **Step 2: Restyle the viewer**
 
 - Stage uses the full viewport width and height inside the dialog padding. Remove the `72rem` and `min(64vh, 40rem)` caps.
 - Portrait and `min-width: 900px`: image left at height `calc(100dvh - 2.5rem)`, left-aligned caption in an `18rem` column.
@@ -228,14 +228,14 @@ Portrait means ratio below 1. Square or unknown ratio is landscape.
 - `max-width: 640px`: previous and next sit in a row under the figure, and the image gets the full width.
 - Close button never covers the image or the next button.
 
-- [ ] **Step 3: Verify**
+- [x] **Step 3: Verify**
 
 `npm run build && npm run preview`. At 1817x855 on `/photography/`, open the photo and evaluate `document.querySelector('[data-lightbox-image]').getBoundingClientRect().width`.
 Expected: between 520 and 560 (was about 365).
 
 Also check both `/design/` pieces, 375x667, and 667x375 with a long description typed into the caption via devtools: image visible, caption scrolls. Check arrows, Escape, backdrop click and focus return.
 
-- [ ] **Step 4: Commit**
+- [x] **Step 4: Commit**
 
 `fix(portfolio): let the photo viewer fill the screen`
 

@@ -18,7 +18,7 @@ const alt = image?.alt && !/^[\w-]+$/.test(image.alt) ? image.alt : title; // fi
 {src && (
   <figure class:list={['figure', { framed, uniform }]}>
     {link
-      ? <a href={full} aria-label={lightbox ? `Open ${title} in viewer` : `Open ${title} at full size`} data-lightbox={lightbox ? 'true' : undefined} data-lightbox-src={lightbox ? full : undefined} data-lightbox-alt={lightbox ? alt : undefined} data-lightbox-title={lightbox ? title : undefined} data-lightbox-description={lightbox ? description : undefined} data-lightbox-note={lightbox ? note : undefined}><img src={src} srcset={srcset} sizes={sizes} alt={alt} width={width} height={h} loading={eager ? 'eager' : 'lazy'} decoding="async" /></a>
+      ? <a href={full} aria-label={lightbox ? `Open ${title} in viewer` : `Open ${title} at full size`} data-lightbox={lightbox ? 'true' : undefined} data-lightbox-src={lightbox ? full : undefined} data-lightbox-alt={lightbox ? alt : undefined} data-lightbox-title={lightbox ? title : undefined} data-lightbox-description={lightbox ? description : undefined} data-lightbox-note={lightbox ? note : undefined} data-lightbox-ratio={lightbox ? imgRatio(image) : undefined}><img src={src} srcset={srcset} sizes={sizes} alt={alt} width={width} height={h} loading={eager ? 'eager' : 'lazy'} decoding="async" /></a>
       : <img src={src} srcset={srcset} sizes={sizes} alt={alt} width={width} height={h} loading={eager ? 'eager' : 'lazy'} decoding="async" />}
     <figcaption>
       {no !== undefined && <span class="plate-no">Pl. {no}&ensp;</span>}
