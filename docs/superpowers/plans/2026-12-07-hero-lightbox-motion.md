@@ -316,18 +316,18 @@ Scroll `/`, `/photography/`, `/design/` and one project page: each reveal plays 
 - Modify: `portfolio/src/components/Arrow.astro`, `Header.astro`, `portfolio/src/styles/global.css`
 - Modify: `portfolio/DESIGN.md` (new Motion section)
 
-- [ ] **Step 1: Add the feedback**
+- [x] **Step 1: Add the feedback**
 
 - Arrow: on link hover or focus, the inner path moves 2px (right) or 1.5px diagonally (out) in 150ms. The circle stays still.
 - Nav and title links: underline colour eases in over 150ms.
 - Mobile menu: opens with an 8px slide and fade over 300ms. Closing stays instant.
 - All movement sits inside `prefers-reduced-motion: no-preference`.
 
-- [ ] **Step 2: Record motion in `DESIGN.md`**
+- [x] **Step 2: Record motion in `DESIGN.md`**
 
 The timings and the reduced-motion rule from Global Constraints, plus one line each for page fade, photo morph, rule draw, image unfold.
 
-- [ ] **Step 3: Full verification**
+- [x] **Step 3: Full verification**
 
 Run: `python -m unittest discover -s scripts` (from the repo root), then `npm test && npx astro check && npm run build`.
 Expected: all pass.
@@ -336,7 +336,7 @@ Run once from `portfolio/`: `C:/Users/Amaru/.claude/plugins/cache/impeccable/imp
 
 Screenshot `/`, `/photography/`, `/design/` at 375, 1024 and 1817x855, light and dark. Do one keyboard-only pass of the nav and viewer.
 
-- [ ] **Step 4: Commit**
+- [x] **Step 4: Commit**
 
 `feat(portfolio): add control feedback and record motion rules`
 
