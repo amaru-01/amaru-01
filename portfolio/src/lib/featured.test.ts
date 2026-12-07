@@ -3,15 +3,17 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { parseFeatured, mergeProjects, type CaseStudy } from './featured.ts';
 
+// The README changes whenever a project is added, so check its shape rather than a fixed list.
 test('parses the real README', () => {
   const readme = readFileSync(new URL('../../../README.md', import.meta.url), 'utf8');
+  const section = readme.split(/^## Featured Projects\s*$/m)[1].split(/^## /m)[0];
   const entries = parseFeatured(readme)!;
-  assert.equal(entries.length, 4);
-  assert.deepEqual(entries.map((e) => e.title), ['FundiSwift', 'Apex Heights Suites', 'VeriDose', 'Chronicles of the Signal']);
-  assert.equal(entries[0].url, 'https://fundiswift.co.ke');
-  assert.equal(entries[3].url, undefined);
-  assert.deepEqual(entries[2].tech, ['Next.js', 'React', 'TypeScript', 'Firebase']);
-  assert.equal(entries[0].summary, 'Service marketplace connecting customers with skilled professionals.');
+  assert.equal(entries.length, section.match(/^- /gm)!.length);
+  for (const e of entries) {
+    assert.ok(e.title && e.summary, `title and summary: ${e.title}`);
+    assert.ok(e.tech.length > 0, `tech line: ${e.title}`);
+    if (e.url) assert.match(e.url, /^https:\/\//);
+  }
 });
 
 test('returns null without the section', () => {

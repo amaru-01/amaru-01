@@ -347,7 +347,7 @@
       "shell-hi-night": {
         "role": "neutral",
         "displayName": "Shell Highlight (night)",
-        "canonical": "#7a766b",
+        "canonical": "#2b2a26",
         "scheme": "dark",
         "cssVar": "--shell-hi",
         "tonalRamp": [
@@ -364,7 +364,7 @@
       "shell-lo-night": {
         "role": "neutral",
         "displayName": "Shell Falloff (night)",
-        "canonical": "#4a4740",
+        "canonical": "#24231f",
         "scheme": "dark",
         "cssVar": "--shell-lo",
         "tonalRamp": [
@@ -381,7 +381,7 @@
       "shell-edge-night": {
         "role": "neutral",
         "displayName": "Shell Edge (night)",
-        "canonical": "#33312c",
+        "canonical": "#1f1e1b",
         "scheme": "dark",
         "cssVar": "--shell-edge",
         "tonalRamp": [

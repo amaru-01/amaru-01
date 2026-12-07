@@ -170,7 +170,7 @@ Expected: all pass, including the existing `featured` tests.
 **Interfaces:**
 - Consumes: `getActivity`, `weeklyTotals`, `ribFraction`, `ribPaths` from Task 2.
 
-- [ ] **Step 1: Draw the ribs**
+- [x] **Step 1: Draw the ribs**
 
 - Draw 52 faint paths (`var(--shade-mid)`, low opacity) above the faces and below the crease.
 - For each week with a fraction above 0, draw the same path again in `var(--ink)`, thinner than the 1.4px crease, with `pathLength="1"` and `stroke-dasharray="<f> 1"`.
@@ -179,28 +179,28 @@ Expected: all pass, including the existing `featured` tests.
 - With data: `aria-label="A paper shell ruled by 52 lines, one per week of public GitHub activity: N contributions."`
 - Caption under the SVG, graphite label voice, exact text: `Each line is one week of my public GitHub work.`
 
-- [ ] **Step 2: Lighten the dark face**
+- [x] **Step 2: Lighten the dark face**
 
 In the dark block set `--shell-hi: #2b2a26; --shell-lo: #24231f; --shell-edge: #1f1e1b;`. Light values stay.
 
-- [ ] **Step 3: Add unfold and tilt**
+- [x] **Step 3: Add unfold and tilt**
 
 - Ribs start at `.35s`, stagger `18ms` each, draw for `.5s`. Last one ends by `1.8s`. Gate on `.js` and `prefers-reduced-motion: no-preference`.
 - Tilt the SVG with `perspective(1200px) rotateX() rotateY()`, at most `6deg`, 300ms transition, back to 0 on pointer leave. Only for `(hover: hover) and (pointer: fine)` without reduced motion.
 - The long lead line must not show a gap at the top of the page when tilted. Extend it past the viewport if needed.
 - Keep the scroll fold-deepening script as it is.
 
-- [ ] **Step 4: Update `DESIGN.md`**
+- [x] **Step 4: Update `DESIGN.md`**
 
 Add to the One Line Rule: "Ribs inside the shell illustration are the one exception; they stay thinner than the crease." Describe the ribs, unfold and tilt under Crease And Shell.
 
-- [ ] **Step 5: Verify with throwaway data**
+- [x] **Step 5: Verify with throwaway data**
 
 Write a temporary `assets/contribution-days.json` with mixed quiet and busy weeks. Run `npm run dev` and screenshot `/` at 375, 1024 and 1817x855, light and dark. Check reduced motion shows the settled state. Then delete the file, reload, and confirm faint ribs with no caption.
 
 Expected: `git status` shows no `contribution-days.json`.
 
-- [ ] **Step 6: Run `npm test && npx astro check && npm run build`, then commit**
+- [x] **Step 6: Run `npm test && npx astro check && npm run build`, then commit**
 
 `feat(portfolio): draw the hero shell from GitHub activity`
 
