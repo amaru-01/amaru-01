@@ -56,6 +56,15 @@
         ],
         "createdAt": "2026-11-18T07:18:50.192Z",
         "reason": "agent decided: decision-round sketch of an unchosen direction; its fonts are intentionally outside the shipped DESIGN.md"
+      },
+      {
+        "rule": "broken-image",
+        "value": "*",
+        "files": [
+          "src/components/Lightbox.astro"
+        ],
+        "createdAt": "2026-12-07T10:36:55.276Z",
+        "reason": "agent: viewer img is an empty slot filled by script before the dialog opens; measured loaded in browser check"
       }
     ]
   }

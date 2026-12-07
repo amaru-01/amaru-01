@@ -2,11 +2,23 @@
 // The authored paper shell: a circular sheet lifted along one sweeping curved crease.
 // One line enters from the top of the page, crosses the gap beside the name, and becomes the crease;
 // the sheet rises from it. Scrolling the first screen deepens the fold; reduced motion keeps the settled form.
+// The sheet is ruled by one rib per week of public GitHub work, oldest at the upper tip; ink length = how busy.
+import { getActivity, weeklyTotals, ribFraction, ribPaths } from '../lib/activity';
+
+const activity = await getActivity();
+const weeks = activity ? weeklyTotals(activity) : [];
+const busiest = Math.max(0, ...weeks);
+const total = weeks.reduce((sum, n) => sum + n, 0);
+const ribs = ribPaths(52);
+const label = activity
+  ? `A paper shell ruled by 52 lines, one per week of public GitHub activity: ${total} contributions.`
+  : 'A sheet of paper lifted along one curved crease into a shell';
 const OUTER = 'M70 250 C150 90 470 40 625 190 C720 285 660 470 450 610';
 const CREASE = 'C300 640 110 470 70 250';
 const INNER = 'M70 250 C230 285 390 420 450 610';
 ---
-<svg class="shell" viewBox="0 0 700 660" role="img" aria-label="A sheet of paper lifted along one curved crease into a shell">
+<div class="shell-figure">
+<svg class="shell" viewBox="0 0 700 660" role="img" aria-label={label}>
   <defs>
     <radialGradient id="sh-face" cx=".46" cy=".3" r=".8">
       <stop offset="0" style="stop-color:var(--shell-hi)" />
@@ -43,23 +55,52 @@ const INNER = 'M70 250 C230 285 390 420 450 610';
   <!-- the lit outer face -->
   <path d={`${OUTER} ${CREASE}Z`} fill="url(#sh-face)" />
   <!-- the inner face, turned from the light -->
-  <path id="sh-inner" d={`${INNER} ${CREASE}Z`} fill="url(#sh-fold)" />
+  <path id="sh-inner" d={`${INNER} ${CREASE}Z`} fill="url(#sh-fold)" opacity=".4" />
   <!-- cotton fibre on the sheet itself -->
   <rect x="0" y="0" width="700" height="660" clip-path="url(#sh-clip)" filter="url(#sh-grain)" />
+  <!-- one rib per week: faint across the sheet, inked from the crease as far as that week was busy -->
+  <g clip-path="url(#sh-clip)" fill="none">
+    {ribs.map((d, i) => {
+      const f = ribFraction(weeks[i] ?? 0, busiest);
+      return (
+        <>
+          <path class="rib rib-faint" d={d} pathLength="1" stroke-dasharray="1 1" style={`--i:${i};--f:1`} />
+          {f > 0 && <path class="rib rib-ink" d={d} pathLength="1" stroke-dasharray={`${f.toFixed(3)} 1`} style={`--i:${i};--f:${f.toFixed(3)}`} />}
+        </>
+      );
+    })}
+  </g>
   <!-- the rim: catches light along the top, fades toward the tip -->
   <path d={OUTER} fill="none" stroke="url(#sh-rim)" stroke-width="1.2" vector-effect="non-scaling-stroke" />
 
   <!-- one line: the arc from the top of the page that becomes the crease -->
   <path class="crease-draw lead-wide" pathLength="1"
-        d="M-330 -150 C-150 -120 30 20 70 250 C110 470 300 640 450 610"
+        d="M-450 -170 L-330 -150 C-150 -120 30 20 70 250 C110 470 300 640 450 610"
         fill="none" style="stroke:var(--ink)" stroke-width="1.4" vector-effect="non-scaling-stroke" />
   <!-- narrow screens: the same line enters from the sheet's top edge instead of the page -->
   <path class="crease-draw lead-narrow" pathLength="1"
         d="M700 0 C420 -10 110 60 70 250 C110 470 300 640 450 610"
         fill="none" style="stroke:var(--ink)" stroke-width="1.4" vector-effect="non-scaling-stroke" />
 </svg>
+{activity && <p class="label rib-caption">Each line is one week of my public GitHub work.</p>}
+</div>
 
 <script>
+  // Fine pointers only: the sheet leans a few degrees toward the cursor and settles back.
+  const figure = document.querySelector<HTMLElement>('.shell-figure');
+  const sheet = figure?.querySelector<SVGSVGElement>('.shell');
+  if (figure && sheet && window.matchMedia('(hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference)').matches) {
+    const MAX = 6;
+    const clamp = (n: number) => Math.max(-1, Math.min(1, n));
+    figure.addEventListener('pointermove', (e) => {
+      const box = figure.getBoundingClientRect();
+      const x = clamp(((e.clientX - box.left) / box.width) * 2 - 1);
+      const y = clamp(((e.clientY - box.top) / box.height) * 2 - 1);
+      sheet.style.transform = `perspective(1200px) rotateX(${(-y * MAX).toFixed(2)}deg) rotateY(${(x * MAX).toFixed(2)}deg)`;
+    });
+    figure.addEventListener('pointerleave', () => { sheet.style.transform = ''; });
+  }
+
   const inner = document.getElementById('sh-inner');
   const still = window.matchMedia('(prefers-reduced-motion: reduce)');
   if (inner && !still.matches) {
@@ -76,11 +117,21 @@ const INNER = 'M70 250 C230 285 390 420 450 610';
 </script>
 
 <style>
-  .shell { width: 100%; height: auto; overflow: visible; display: block; }
+  .shell { width: 100%; height: auto; overflow: visible; display: block; transition: transform .3s var(--ease-out); }
+  .rib-faint { stroke: var(--shade-mid); stroke-width: 1; opacity: .5; }
+  .rib-ink { stroke: var(--ink); stroke-width: 1.2; }
+  .rib-caption { margin: .75rem 0 0; text-align: right; }
+  /* ribs fan out from the crease; the last one lands at 1.77s */
+  @media (prefers-reduced-motion: no-preference) {
+    :global(.js) .rib { animation: rib .5s var(--ease-out) calc(.35s + var(--i) * 18ms) backwards; }
+  }
+  @keyframes rib { from { stroke-dashoffset: var(--f); } }
   .lead-narrow { display: none; }
   @media (max-width: 1023px) {
     .shell { overflow: hidden; }
     .lead-wide { display: none; }
     .lead-narrow { display: inline; }
+    .rib-faint { stroke-width: 2.2; }
+    .rib-ink { stroke-width: 3; }
   }
 </style>

@@ -27,8 +27,8 @@ const cmsProjects = await getProjectsByCategory('cs');
               <span class="no plate-no">Pl. {i + 1}</span>
               <div class="body">
                 <h2 class="display title">
-                  {href ? <a href={href}>{p.title}</a>
-                    : p.demo ? <a href={p.demo} target="_blank" rel="noopener noreferrer">{p.title}<span class="sr-only"> (opens in a new tab)</span></a>
+                  {href ? <a class="ease-line" href={href}>{p.title}</a>
+                    : p.demo ? <a class="ease-line" href={p.demo} target="_blank" rel="noopener noreferrer">{p.title}<span class="sr-only"> (opens in a new tab)</span></a>
                     : p.title}
                 </h2>
                 <p class="summary">{p.summary}</p>
@@ -53,7 +53,7 @@ const cmsProjects = await getProjectsByCategory('cs');
           <li class="plate">
             <span class="no plate-no">Pl. {projects.length + i + 1}</span>
             <div class="body">
-              <h2 class="display title">{p.demoUrl ? <a href={p.demoUrl} target="_blank" rel="noopener noreferrer">{p.title}<span class="sr-only"> (opens in a new tab)</span></a> : p.title}</h2>
+              <h2 class="display title">{p.demoUrl ? <a class="ease-line" href={p.demoUrl} target="_blank" rel="noopener noreferrer">{p.title}<span class="sr-only"> (opens in a new tab)</span></a> : p.title}</h2>
               {p.summary && <p class="summary">{p.summary}</p>}
               {(p.tools?.length ?? 0) > 0 && <p class="stack graphite">{p.tools!.join(' · ')}</p>}
             </div>
@@ -80,8 +80,7 @@ const cmsProjects = await getProjectsByCategory('cs');
   }
   .no { font-size: 1.5rem; line-height: 1.4; }
   .title { font-size: clamp(2.1rem, 4vw, 3.25rem); line-height: 1; }
-  .title a { text-decoration: none; }
-  .title a:hover { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: .12em; }
+  .title a { text-underline-offset: .12em; }
   .summary { margin-top: .9rem; font-size: 1.2rem; max-width: 52ch; }
   .stack { margin-top: .6rem; font-size: 1rem; }
   .side { padding-top: .5rem; }

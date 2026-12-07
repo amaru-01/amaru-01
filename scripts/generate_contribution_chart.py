@@ -59,6 +59,7 @@ OUTPUTS = {
     "dark": Path("assets/contribution-activity-dark.svg"),
     "light": Path("assets/contribution-activity-light.svg"),
 }
+DAYS_OUTPUT = Path("assets/contribution-days.json")
 FONT = "-apple-system,Segoe UI,Helvetica,Arial,sans-serif"
 
 
@@ -113,6 +114,13 @@ def collect(token: str) -> dict:
             for day in week["contributionDays"]:
                 days[day["date"]] = day["contributionCount"]
     return {"totals": totals, "yearly": yearly, "days": days}
+
+
+def recent_days(days: dict[str, int], today: date) -> dict:
+    """Daily counts for the 53 weeks ending today, for the portfolio hero."""
+    first = (today - timedelta(days=53 * 7 - 1)).isoformat()
+    last = today.isoformat()
+    return {"asOf": last, "days": {k: days[k] for k in sorted(days) if first <= k <= last}}
 
 
 def streaks(days: dict[str, int], today: date | None = None) -> tuple[int, int]:
@@ -260,6 +268,9 @@ def main() -> None:
         path.parent.mkdir(parents=True, exist_ok=True)
         path.write_text(make_svg(data, theme), encoding="utf-8")
         print(f"Updated {path}")
+    recent = recent_days(data["days"], datetime.now(LOCAL_TZ).date())
+    DAYS_OUTPUT.write_text(json.dumps(recent, separators=(",", ":")), encoding="utf-8")
+    print(f"Updated {DAYS_OUTPUT}")
     print(f"{sum(data['totals'].values()):,} public contributions")
 
 

@@ -22,9 +22,9 @@ colors:
   shade-mid-night: "#6f6c64"
   shade-lt-night: "#3a3833"
   rule-soft-night: "#3d3b36"
-  shell-hi-night: "#7a766b"
-  shell-lo-night: "#4a4740"
-  shell-edge-night: "#33312c"
+  shell-hi-night: "#2b2a26"
+  shell-lo-night: "#24231f"
+  shell-edge-night: "#1f1e1b"
   shell-rim-night: "#a29d90"
   fold-mid-night: "#2c2a26"
   fold-dark-night: "#0c0c0b"
@@ -197,7 +197,7 @@ The form language is the crease: long, single-weight curves drawn as 1px non-sca
 Corners are square everywhere except two shapes: the arch (buttons, a strip with an elliptical top edge, 50% across and 1.1rem deep, square base) and the circle (the brand mark, the menu toggle, the arrow marker). The focus outline takes a 2px radius only so it does not read as a box.
 
 ### Named Rules
-**The One Line Rule.** Every page carries one sweeping curved hairline; it is drawn once and never doubled, thickened or coloured.
+**The One Line Rule.** Every page carries one sweeping curved hairline; it is drawn once and never doubled, thickened or coloured. Ribs inside the shell illustration are the one exception; they stay thinner than the crease.
 
 ## Components
 
@@ -239,7 +239,17 @@ Arched paper strips: tactile, quiet, unmistakably this world.
 The world's only icon: a 1.1px hairline circle carrying a straight arrow (right) or a diagonal arrow (out), drawn in currentColor and sized in em. Used after outbound and "next" link text.
 
 ### Crease And Shell (signature)
-The paper-shell SVG: a circular sheet lifted along one curved crease, lit face, graphite fold, rim light, fibre grain and a cast shadow. The crease line draws in once on load (1.8s on the ease-out curve, 0.15s delay) and the hero actions rise 12px into place (1.1s, 0.5s delay). Scrolling the first 80% of the viewport swings the fold's inner edge outward so the fold deepens. With reduced motion, or without JavaScript, everything renders in its settled state and the scroll response is off. Page-heading arcs reuse the same one-time draw.
+The paper-shell SVG: a circular sheet lifted along one curved crease, lit face, graphite fold, rim light, fibre grain and a cast shadow. The crease line draws in once on load (1.8s on the ease-out curve, 0.15s delay) and the hero actions rise 12px into place (1.1s, 0.5s delay). Scrolling the first 80% of the viewport swings the fold's inner edge outward so the fold deepens. With reduced motion, or without JavaScript, everything renders in its settled state and the scroll response is off. The sheet is ruled by 52 ribs, one per week of public GitHub activity (oldest at the upper tip), drawn faint with an ink stroke from the crease whose length is the square root of that week against the busiest one; one caption names what they are, and without data only the faint ribs show. Ribs fan out after the crease starts and finish by 1.8s; with a fine pointer the sheet leans at most 6 degrees toward it. Page-heading arcs wipe in left to right on the same timing.
+
+## Motion
+
+Editorial and quiet: things settle onto the page once and then stay put. All curves use the ease-out token. Feedback takes 150ms, state changes 300ms, entrances 600ms, and exits are faster than entrances. The hero crease and ribs and the page-heading arc keep their own slower timing (see Crease And Shell). Under prefers-reduced-motion nothing moves or draws; short opacity and colour fades may remain. Nothing depends on a script or an animation to be visible.
+
+- **Page fade:** the old page leaves in 150ms and the new one arrives in 300ms, with the header held still.
+- **Photo morph:** the thumbnail grows into the viewer picture in 300ms and returns in 200ms; previous and next cross-fade.
+- **Rule draw:** curved rules below the fold wipe in left to right over 600ms, once.
+- **Image unfold:** images below the fold open downward behind a curved edge over 600ms, once.
+- **Control feedback:** the marker's arrow nudges inside its still circle and nav and title underlines ease in, both over 150ms; the mobile menu slides 8px into place over 300ms and closes at once.
 
 ## Do's and Don'ts
 

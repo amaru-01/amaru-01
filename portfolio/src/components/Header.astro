@@ -72,11 +72,12 @@ const isCurrent = (href: string) => path === href || path.startsWith(href + '/')
   .nav-inline ul { display: flex; gap: 2.25rem; list-style: none; margin: 0; padding: 0; }
   .nav-inline a, .mobile-menu a {
     font-family: var(--font-display); font-style: italic; font-size: 1.05rem;
-    text-decoration: none; color: var(--graphite); transition: color .2s;
+    color: var(--graphite); transition: color .15s, text-decoration-color .15s;
+    text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: .35em; text-decoration-color: transparent;
   }
-  .nav-inline a:hover, .mobile-menu a:hover { color: var(--ink); }
+  .nav-inline a:hover, .mobile-menu a:hover { color: var(--ink); text-decoration-color: var(--shade-mid); }
   .nav-inline a[aria-current='page'], .mobile-menu a[aria-current='page'] {
-    color: var(--ink); text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: .35em;
+    color: var(--ink); text-decoration-color: currentColor;
   }
 
   .menu-toggle {
@@ -86,6 +87,12 @@ const isCurrent = (href: string) => path === href || path.startsWith(href + '/')
   .mobile-menu ul { list-style: none; margin: 1rem 0 0; padding: 0; border-top: 1px solid var(--rule); }
   .mobile-menu li { border-bottom: 1px solid var(--rule-soft); }
   .mobile-menu a { display: flex; min-height: 3.25rem; align-items: center; font-size: 1.5rem; color: var(--ink); }
+
+  /* the menu slides in each time it is shown; closing is instant */
+  @media (prefers-reduced-motion: no-preference) {
+    .mobile-menu { animation: menu-in .3s var(--ease-out); }
+  }
+  @keyframes menu-in { from { opacity: 0; transform: translateY(-8px); } }
 
   @media (max-width: 767px) {
     .nav-inline { display: none; }

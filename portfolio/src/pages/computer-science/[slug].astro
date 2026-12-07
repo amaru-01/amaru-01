@@ -41,7 +41,7 @@ const status = d.status === 'live' ? 'Live' : d.status === 'prototype' ? 'Protot
     )}
 
     <svg class="rule" viewBox="0 0 1200 40" preserveAspectRatio="none" aria-hidden="true">
-      <path d="M0 30 C400 30 800 24 1200 2" fill="none" style="stroke:var(--rule)" stroke-width="1" vector-effect="non-scaling-stroke" />
+      <path data-draw d="M0 30 C400 30 800 24 1200 2" fill="none" style="stroke:var(--rule)" stroke-width="1" vector-effect="non-scaling-stroke" />
     </svg>
 
     <dl class="spec">
@@ -54,7 +54,7 @@ const status = d.status === 'live' ? 'Live' : d.status === 'prototype' ? 'Protot
     <div class="notes measure"><Content /></div>
 
     <nav class="next" aria-label="More projects">
-      <a class="display" href={`/computer-science/${next.caseStudy!.id}`}>Next: {next.title} <Arrow size=".8em" /></a>
+      <a class="display ease-line" href={`/computer-science/${next.caseStudy!.id}`}>Next: {next.title} <Arrow size=".8em" /></a>
       <a class="link label more" href="/computer-science">All projects</a>
     </nav>
   </article>
@@ -76,7 +76,6 @@ const status = d.status === 'live' ? 'Live' : d.status === 'prototype' ? 'Protot
   .notes { margin-top: 2.5rem; color: var(--graphite); }
   .notes:empty { display: none; }
   .next { margin-top: 5rem; border-top: 1px solid var(--rule); padding-top: 1.25rem; display: grid; gap: .25rem; }
-  .next .display { font-size: clamp(2rem, 4.5vw, 3.5rem); text-decoration: none; width: fit-content; }
-  .next .display:hover { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: .12em; }
+  .next .display { font-size: clamp(2rem, 4.5vw, 3.5rem); text-underline-offset: .12em; width: fit-content; }
   .more { margin-top: 1rem; }
 </style>
