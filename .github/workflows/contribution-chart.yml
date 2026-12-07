@@ -35,7 +35,7 @@ jobs:
 
       - name: Commit chart if it changed
         run: |
-          charts="assets/contribution-activity-dark.svg assets/contribution-activity-light.svg"
+          charts="assets/contribution-activity-dark.svg assets/contribution-activity-light.svg assets/contribution-days.json"
           if [ -z "$(git status --porcelain -- $charts)" ]; then
             echo "Contribution chart is already up to date."
             exit 0
