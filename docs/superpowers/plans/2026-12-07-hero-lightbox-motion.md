@@ -41,7 +41,7 @@
 **Interfaces:**
 - Produces: `recent_days(days: dict[str, int], today: date) -> dict`, returning `{"asOf": "YYYY-MM-DD", "days": {...}}`; written to `assets/contribution-days.json`.
 
-- [ ] **Step 1: Write the failing test**
+- [x] **Step 1: Write the failing test**
 
 ```python
 import unittest
@@ -64,20 +64,20 @@ if __name__ == "__main__":
 
 (53 weeks is 371 days including today, so the first day kept is 2025-12-02.)
 
-- [ ] **Step 2: Run it and see it fail**
+- [x] **Step 2: Run it and see it fail**
 
 Run: `python -m unittest discover -s scripts -v`
 Expected: `ImportError` for `recent_days`.
 
-- [ ] **Step 3: Implement `recent_days` and write the file**
+- [x] **Step 3: Implement `recent_days` and write the file**
 
 In `main()`, use `datetime.now(LOCAL_TZ).date()` as `today` and write sorted, compact JSON to `Path("assets/contribution-days.json")`. In the workflow, add that path to `charts`.
 
-- [ ] **Step 4: Run the test again**
+- [x] **Step 4: Run the test again**
 
 Expected: `OK`. Do not run the script itself locally (a personal token may count private work).
 
-- [ ] **Step 5: Commit**
+- [x] **Step 5: Commit**
 
 `feat(chart): save daily contribution counts for the portfolio`
 
@@ -98,7 +98,7 @@ Expected: `OK`. Do not run the script itself locally (a personal token may count
   - `ribPaths(count: number): string[]`
   - `getActivity(): Promise<Activity | null>`
 
-- [ ] **Step 1: Write the failing tests**
+- [x] **Step 1: Write the failing tests**
 
 ```ts
 import { test } from 'node:test';
@@ -139,22 +139,22 @@ test('ribs run from the crease to the outer edge', () => {
 });
 ```
 
-- [ ] **Step 2: Run `npm test`**
+- [x] **Step 2: Run `npm test`**
 
 Expected: FAIL, cannot find `./activity.ts`.
 
-- [ ] **Step 3: Implement the module**
+- [x] **Step 3: Implement the module**
 
 - Import only `node:` modules, so `node --test --experimental-strip-types` can load it.
 - Do date arithmetic in UTC from the `YYYY-MM-DD` strings.
 - `getActivity` reads `resolve(process.cwd(), '../assets/contribution-days.json')`. On `ENOENT` it warns and returns `null`; any other error throws. Follow `code-projects.ts`.
 - Rib `i` uses `t = (i + 1) / (count + 1)`. Start is the cubic `(70,250) (110,470) (300,640) (450,610)` at `t`. End is the outer edge at `t`: for `t <= .5`, cubic `(70,250) (150,90) (470,40) (625,190)` at `2t`; otherwise cubic `(625,190) (720,285) (660,470) (450,610)` at `2t - 1`. Control point is the midpoint plus `(20,-30)`. Format every number with `toFixed(1)`, as `M<x> <y> Q<x> <y> <x> <y>`.
 
-- [ ] **Step 4: Run `npm test`**
+- [x] **Step 4: Run `npm test`**
 
 Expected: all pass, including the existing `featured` tests.
 
-- [ ] **Step 5: Commit**
+- [x] **Step 5: Commit**
 
 `feat(portfolio): read contribution data and compute shell ribs`
 
