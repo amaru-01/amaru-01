@@ -14,8 +14,8 @@
 
 - **[JigSight](https://jigsight-preview.pmkimaru95.workers.dev/)** — WebAR assembly-guide platform that turns CAD models into step-by-step, marker-anchored instructions.
   `TypeScript` · `React` · `Three.js` · `WebAR`
-- **[FundiSwift](https://fundiswift.co.ke)** — Service marketplace connecting customers with skilled professionals.  
-  `Flutter` · `Laravel` · `Firebase` · `Google Maps`
+- **[M-Pesa Statement Analyser](https://amaru-01.github.io/mpesa-statement-analyser)** — Offline M-Pesa statement analyser: spending by category, fees and Fuliza, with HTML report and CSV export. Your statement never leaves your computer.  
+  `Rust` · `WebAssembly` · `JavaScript`
 - **[Apex Heights Suites](https://apex-heights-preview.vercel.app)** — Mobile-first real estate preview with interactive property exploration and sign-to-phone digital walkthrough.  
   `TypeScript` · `React` · `Three.js` · `WebAR`
 - **[VeriDose](https://prescription-qr-app.vercel.app)** — Privacy-first app for scanning prescription QR codes, validating medication details, and monitoring drug safety.  

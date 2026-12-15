@@ -19,6 +19,8 @@ export interface CaseStudy {
 }
 
 export interface CodeProject<C extends CaseStudy = CaseStudy> {
+  /** URL segment of the project's overview page: the case study id when there is one, else the title. */
+  slug: string;
   title: string;
   summary: string;
   tech: string[];
@@ -58,6 +60,7 @@ export function parseFeatured(readme: string): FeaturedEntry[] | null {
 }
 
 const normUrl = (u?: string) => u?.toLowerCase().replace(/^https?:\/\//, '').replace(/\/+$/, '');
+export const slugify = (t: string) => t.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '') || 'project';
 const normTitle = (t: string) => t.toLowerCase().replace(/[^a-z0-9]/g, '');
 
 /** README entries in README order (README wins on title, summary, tech and link); case studies the README doesn't list are left out. */
@@ -68,10 +71,19 @@ export function mergeProjects<C extends CaseStudy>(featured: FeaturedEntry[], ca
     return i === -1 ? undefined : remaining.splice(i, 1)[0];
   };
 
+  // every project gets an overview page, so every project needs a unique slug
+  const used = new Set<string>();
+  const unique = (base: string) => {
+    let slug = base, n = 2;
+    while (used.has(slug)) slug = `${base}-${n++}`;
+    used.add(slug);
+    return slug;
+  };
+
   const lead = featured.map((f): CodeProject<C> => {
     const url = normUrl(f.url);
     const caseStudy = (url ? take((c) => normUrl(c.demo) === url) : undefined) ?? take((c) => normTitle(c.title) === normTitle(f.title));
-    return { title: f.title, summary: f.summary, tech: f.tech, demo: f.url ?? caseStudy?.demo, featured: true, caseStudy };
+    return { slug: unique(caseStudy?.id ?? slugify(f.title)), title: f.title, summary: f.summary, tech: f.tech, demo: f.url ?? caseStudy?.demo, featured: true, caseStudy };
   });
 
   // The README decides what shows. Only when it lists nothing (missing file or section) do all case studies show.
@@ -79,5 +91,5 @@ export function mergeProjects<C extends CaseStudy>(featured: FeaturedEntry[], ca
 
   return remaining
     .sort((a, b) => a.order - b.order)
-    .map((c): CodeProject<C> => ({ title: c.title, summary: c.summary, tech: c.tech, demo: c.demo, featured: false, caseStudy: c }));
+    .map((c): CodeProject<C> => ({ slug: unique(c.id), title: c.title, summary: c.summary, tech: c.tech, demo: c.demo, featured: false, caseStudy: c }));
 }

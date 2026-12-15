@@ -4,7 +4,7 @@ import { z } from 'astro/zod';
 
 const csProjects = defineCollection({
   loader: glob({ pattern: '**/*.md', base: './src/content/cs-projects' }),
-  schema: ({ image }) =>
+  schema: () =>
     z.object({
       title: z.string(),
       summary: z.string(),
@@ -14,11 +14,6 @@ const csProjects = defineCollection({
       demo: z.url().optional(),
       source: z.url().optional(),
       status: z.enum(['live', 'in development', 'prototype']).optional(),
-      // Optional screenshot, e.g. cover: ./images/supermarket.png (shown only when present)
-      cover: image().optional(),
-      coverAlt: z.string().optional(),
-      // Repo whose README the screenshot was taken from (credited on the card)
-      coverRepo: z.url().optional(),
       order: z.number().default(100),
     }),
 });

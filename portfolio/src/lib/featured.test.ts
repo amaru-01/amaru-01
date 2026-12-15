@@ -1,7 +1,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
-import { parseFeatured, mergeProjects, type CaseStudy } from './featured.ts';
+import { parseFeatured, mergeProjects, slugify, type CaseStudy } from './featured.ts';
 
 // The README changes whenever a project is added, so check its shape rather than a fixed list.
 test('parses the real README', () => {
@@ -69,4 +69,17 @@ test('merges by url then title', () => {
   assert.deepEqual(merged.map((p) => p.caseStudy?.id), [undefined, 'qr', 'cos']);
   assert.deepEqual(merged.map((p) => p.featured), [true, true, true]);
   assert.equal(merged[1].demo, 'http://v.app/');
+});
+
+test('every project gets a unique overview slug, with or without a case study', () => {
+  const cases: CaseStudy[] = [{ id: 'prescription-qr-app', title: 'Prescription QR Scanner', summary: '', tech: [], demo: 'https://v.app', order: 2 }];
+  const featured = [
+    { title: 'JigSight', url: 'https://j.app', summary: '', tech: [] },
+    { title: 'VeriDose', url: 'https://v.app', summary: '', tech: [] },
+    { title: 'M-Pesa Statement Analyser', summary: '', tech: [] },
+    { title: 'JigSight!', summary: '', tech: [] },
+  ];
+  assert.deepEqual(mergeProjects(featured, cases).map((p) => p.slug), ['jigsight', 'prescription-qr-app', 'm-pesa-statement-analyser', 'jigsight-2']);
+  assert.equal(slugify('  Apex Heights Suites '), 'apex-heights-suites');
+  assert.equal(slugify('???'), 'project');
 });

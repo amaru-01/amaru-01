@@ -4,59 +4,54 @@ import { Image } from 'astro:assets';
 import Base from '../../layouts/Base.astro';
 import Button from '../../components/Button.astro';
 import Card from '../../components/Card.astro';
-import { site } from '../../lib/site';
+import { getCover } from '../../lib/covers';
 import { getCodeProjects, type CodeProjectItem } from '../../lib/code-projects';
 
+// One overview page per project in the README's Featured Projects list (or per case study when the README lists none),
+// whether or not it has a Markdown case study. Case studies add problem, role, status and notes.
 export async function getStaticPaths() {
   const all = await getCodeProjects();
-  const withNotes = all.filter((p) => p.caseStudy);
-  return withNotes.map((p, i) => ({
-    params: { slug: p.caseStudy!.id },
-    props: { project: p, next: withNotes[(i + 1) % withNotes.length] },
-  }));
+  return all.map((p, i) => ({ params: { slug: p.slug }, props: { project: p, next: all[(i + 1) % all.length] } }));
 }
 
 const { project, next } = Astro.props as { project: CodeProjectItem; next: CodeProjectItem };
-const entry = project.caseStudy!.entry;
-const d = { ...entry.data, title: project.title, summary: project.summary, tech: project.tech, demo: project.demo };
-const { Content } = await render(entry);
-const status = d.status === 'live' ? 'Live' : d.status === 'prototype' ? 'Prototype' : d.status ? 'In development' : undefined;
-const repoName = d.coverRepo?.replace('https://github.com/', '');
+const entry = project.caseStudy?.entry;
+const d = entry?.data;
+const Content = entry ? (await render(entry)).Content : undefined;
+const cover = getCover(project.slug);
+const status = d?.status === 'live' ? 'Live' : d?.status === 'prototype' ? 'Prototype' : d?.status ? 'In development' : project.demo ? 'Live' : undefined;
 const facts = [
-  d.problem && { k: 'Problem', v: d.problem },
-  d.role && { k: 'My role', v: d.role },
-  d.tech.length > 0 && { k: 'Stack', v: d.tech.join(' · ') },
+  d?.problem && { k: 'Problem', v: d.problem },
+  d?.role && { k: 'My role', v: d.role },
+  project.tech.length > 0 && { k: 'Stack', v: project.tech.join(' · ') },
   status && { k: 'Status', v: status },
 ].filter(Boolean) as { k: string; v: string }[];
 ---
-<Base title={d.title} description={d.summary}>
+<Base title={project.title} description={project.summary}>
   <article class="wrap">
     <header class="head stack">
-      <p class="eyebrow">Case notes</p>
-      <h1 class="h-display">{d.title}</h1>
-      <p class="lead">{d.summary}</p>
+      <p class="eyebrow">Overview</p>
+      <h1 class="h-display">{project.title}</h1>
+      <p class="lead">{project.summary}</p>
       <div class="cluster">
-        {d.demo && <Button href={d.demo} variant="primary" external arrow>Open the live demo</Button>}
-        {d.source && <Button href={d.source} external>Source on GitHub</Button>}
-        <Button href={`mailto:${site.email}?subject=${encodeURIComponent(d.title)}`}>Ask me about this</Button>
+        {project.demo
+          ? <Button href={project.demo} variant="primary" external arrow>Live demo</Button>
+          : <Button href="/contact" variant="primary" arrow>Ask about this project</Button>}
       </div>
     </header>
 
-    {d.cover && (
+    {cover && (
       <figure class="cover">
-        <div class="frame sunk"><Image class="shot" src={d.cover} alt={d.coverAlt ?? `${d.title} screenshot`} widths={[800, 1400, 2000]} sizes="(min-width: 1216px) 1100px, 100vw" loading="eager" /></div>
-        {repoName && <figcaption class="muted">Screenshot from the <a class="link" href={d.coverRepo} rel="noopener">{repoName}</a> README.</figcaption>}
+        <div class="frame sunk"><Image class="shot" src={cover} alt={`${project.title}`} widths={[800, 1400, 2000]} sizes="(min-width: 1216px) 1100px, 100vw" loading="eager" /></div>
       </figure>
     )}
 
-    <dl class="facts">
-      {facts.map((f) => <Card tag="div"><dt class="eyebrow">{f.k}</dt><dd>{f.v}</dd></Card>)}
-    </dl>
+    {facts.length > 0 && <dl class="facts">{facts.map((f) => <Card tag="div"><dt class="eyebrow">{f.k}</dt><dd>{f.v}</dd></Card>)}</dl>}
 
-    <div class="notes measure muted"><Content /></div>
+    {Content && <div class="notes measure muted"><Content /></div>}
 
     <nav class="next" aria-label="More projects">
-      <Button href={`/computer-science/${next.caseStudy!.id}`} variant="primary" arrow>Next: {next.title}</Button>
+      {next.slug !== project.slug && <Button href={`/computer-science/${next.slug}`} variant="primary" arrow>Next: {next.title}</Button>}
       <Button href="/computer-science">All projects</Button>
     </nav>
   </article>
@@ -67,7 +62,6 @@ const facts = [
   .cover { margin: var(--s-5) 0 0; }
   .frame { padding: var(--s-3); border-radius: var(--r-lg); box-shadow: var(--sunk-2); }
   .frame :global(.shot) { border-radius: var(--r-md); }
-  .cover figcaption { margin-top: var(--s-3); font-size: .875rem; }
   .facts { display: grid; gap: var(--s-5); margin: var(--s-7) 0 0; grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr)); }
   .facts dd { margin: var(--s-2) 0 0; }
   .notes { margin-top: var(--s-7); }
