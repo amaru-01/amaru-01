@@ -3,14 +3,27 @@
 // (drop the file in public/ and set the path in src/lib/site.ts); until then it shows the contribution calendar.
 import { site } from '../lib/site';
 import ContributionGrid from './ContributionGrid.astro';
+import SocialIcon from './SocialIcon.astro';
+
+const username = new URL(site.github).pathname.replace(/^\/|\/$/g, '');
 ---
 <div class="media sunk">
   {site.heroPhoto
     ? <img class="photo" src={site.heroPhoto} alt={site.heroPhotoAlt} width="720" height="720" loading="eager" decoding="async" />
-    : <ContributionGrid />}
+    : (
+      <>
+        <a class="gh dot" href={site.github} rel="noopener" aria-label={`${username} on GitHub`}>
+          <SocialIcon name="github" size={28} /><span>{username}</span>
+        </a>
+        <ContributionGrid />
+      </>
+    )}
 </div>
 <style>
   .media { padding: var(--s-5); border-radius: var(--r-lg); box-shadow: var(--sunk-2); display: grid; align-content: center; }
   @media (min-width: 1024px) { .media { aspect-ratio: 1; padding: var(--s-6); } }
+  .gh { display: inline-flex; align-items: center; gap: var(--s-3); width: fit-content; min-height: 2.75rem; margin-bottom: var(--s-5); font-size: 1.5rem; line-height: 1; text-decoration: none; color: var(--text); }
+  .gh :global(svg) { flex: none; }
+  .gh:hover span { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: .25em; }
   .photo { display: block; width: 100%; height: auto; aspect-ratio: 1; object-fit: cover; border-radius: var(--r-md); }
 </style>
