@@ -74,11 +74,10 @@
 ## Activity
 
 <p align="center">
-  <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="./assets/contribution-activity-dark.svg?v=4" />
-    <source media="(prefers-color-scheme: light)" srcset="./assets/contribution-activity-light.svg?v=4" />
-    <img src="./assets/contribution-activity-dark.svg?v=4" alt="GitHub activity: contribution mix, contributions per year, and streaks" width="700" />
-  </picture>
+  <b>Recently built:</b>
+  <a href="https://github.com/amaru-01/mpesa-statement-analyser">M-Pesa statement analyser</a> ·
+  <a href="https://github.com/amaru-01/3d-print-cost-calculator">3D print cost calculator</a> ·
+  <a href="https://github.com/amaru-01/AutoLens-Kenya">AutoLens-Kenya</a>
 </p>
 
 Outside of programming, I enjoy photography, digital art, and 3D design.
