@@ -1,51 +1,42 @@
 # Product
 
-<!-- impeccable:product-schema 1 -->
-
 ## Platform
 
 web
 
 ## Users
 
-- **Primary: people hiring developers.** Recruiters, hiring managers and tech leads skimming in under a minute, usually on a laptop, sometimes on a phone from a LinkedIn or CV link. Their job: decide whether Paul can build real software and is worth an interview.
-- **Secondary: design and photography clients.** They want to see range and taste in 2D/3D design; full photography work lives on T.C.O.A Photography (separate site), and this site shows a strong selection and sends them there.
+- **Primary: people hiring developers.** Recruiters, hiring managers and tech leads skimming in under a minute, on a laptop or a phone from a LinkedIn or CV link. They decide whether Paul can build real software and is worth an interview.
+- **Secondary: design and photography clients.** They want range and taste; the full photography work lives on T.C.O.A Photography.
 
-## Product Purpose
+## Purpose
 
-Personal portfolio of Mwangi Paul Kimaru ("Amaru"), a University of Nairobi Computer Science graduate based in Nairobi, Kenya. It proves engineering ability first (full-stack web and mobile, AI integration, data) and shows visual craft (graphic design, 3D, photography) as range. Success: a hiring visitor reaches a concrete project, its proof (demo, source, screenshots) and a way to contact him or get his CV within seconds.
+Personal portfolio of Mwangi Paul Kimaru ("Amaru"), a University of Nairobi Computer Science graduate in Nairobi, Kenya. It proves engineering first (full-stack web and mobile, AI integration, data) and shows visual craft as range. Success: a visitor reaches a concrete project, its proof (demo, source, screenshot) and a way to contact him within seconds.
 
-## Positioning
+## Direction (revamp)
 
-A developer who is also a working designer and photographer: the projects are engineered and visually considered by the same person. The site itself should be the proof of that combination.
+A tactile, soft-neumorphic interface with a dot-matrix typographic voice, near-black in dark mode and Apple-style off-white in light mode, following the visitor's system setting. The site itself is the proof of the engineering-plus-design combination. Rejected: glassmorphism, gradient text, blurred colour blobs.
 
-## Operating Context
+## Pages and sections
 
-- Static Astro 6 site, Tailwind 4; Code projects are local Markdown in `src/content/cs-projects/`; 2D, 3D, photography and featured work come from Sanity CMS (published only), rebuilt on publish via a deploy hook.
-- Hosting is moving from Netlify to Cloudflare Pages (`paul-kimaru-portfolio.pages.dev`).
-- Visitors arrive from GitHub (`github.com/amaru-01`), LinkedIn and a CV.
+- **Home**: nav with a "Let's talk" button; hero (text left, contribution calendar right, a swappable slot for a photo); stats strip; featured project cards; services; contact call-to-action; footer.
+- **Code**: all projects as cards; **case notes** per project with problem, role, stack, status and screenshot.
+- **Design** and **Photography**: Sanity-backed galleries with a photo viewer; **About**; **Contact**; **404**.
 
-## Capabilities and Constraints
+## Operating context
 
-- Pages: Home, Code (computer science), Design (2D and 3D), Photography (selection + link to T.C.O.A), About, Contact, 404.
-- Must keep: Sanity content pipeline, light and dark support, keyboard and screen-reader access, reduced-motion support, SEO metadata.
-- Phone number and referees are never published. Company projects (FundiSwift, MkulimaMdogo, Adept chatbots) are not listed without employer permission.
-- Undecided: per-project case-study pages (wanted), CV file (owner to provide), custom domain.
+- Static Astro 6 and Tailwind 4, deployed to Cloudflare Workers static assets.
+- Code projects are Markdown in `src/content/cs-projects/`; order and "featured" come from the README's Featured Projects list. 2D, 3D and photography come from Sanity, rebuilt on publish.
+- The hero calendar reads `assets/contribution-days.json`, refreshed daily by `contribution-chart.yml`.
+- Project screenshots are taken from each project's own repository README and credited on the card (`coverRepo` in the case study front matter).
 
-## Brand Commitments
+## Constraints
 
-- Name: Paul Kimaru, nickname Amaru. Photography brand: T.C.O.A Photography (tcoaphotography.pmkimaru95.workers.dev).
-- The owner chose a "quiet gallery" register for the redesign: the work at large scale on a neutral ground with almost no interface around it. Explicitly rejected: glassmorphism, blurred colour blobs, gradient text, generic SaaS-landing look.
+- Keep the content pipeline, light and dark support, keyboard and screen-reader access, reduced-motion support and SEO metadata.
+- Phone number and referees are never published. Company projects are not listed without employer permission.
+- **Do not fabricate** testimonials, clients, metrics or employers. There is no testimonials section or newsletter until real content exists. Stats are derived (project count, public contributions) or optional (`site.buildingSince` shows years building when set).
+- Honest empty states: a section without work is hidden, never shown as a placeholder.
 
-## Evidence on Hand
+## Open items
 
-- Five Code projects with real stacks and links: Supermarket Invoice App (Next.js, Neon Postgres), Prescription QR Scanner (Next.js, Firestore; live demo), Chronicles of the Signal (Godot 4 cyberpunk RPG, in progress), WebAR Real Estate Preview, Rock Paper Scissors AI (Python, OpenCV, MediaPipe).
-- Two photographs in Sanity (graduation portrait, dog portrait). No 2D/3D design pieces yet; the owner will upload 4-6. No project screenshots, portrait of Paul or CV yet. Do not fabricate testimonials, clients, metrics or employers.
-
-## Product Principles
-
-1. Proof before claims: every project shows what it is and links to demo or source.
-2. The work leads; the interface recedes.
-3. Engineering first for hiring visitors, visual craft as visible range, never an equal three-way split.
-4. Content must be addable from the CMS without code changes.
-5. Honest empty states: a section without work is hidden, never shown as a placeholder.
+Photo for the hero slot (`site.heroPhoto`), CV file (`site.cvUrl`), start year for the "years building" stat (`site.buildingSince`), screenshots for JigSight, FundiSwift and VeriDose (their repos' READMEs have none), custom domain.

@@ -1,0 +1,20 @@
+---
+// A page band: optional eyebrow, title and lead above whatever is slotted.
+interface Props { id?: string; eyebrow?: string; title?: string; lead?: string; class?: string; }
+const { id, eyebrow, title, lead, class: extra } = Astro.props;
+---
+<section class:list={['section', extra]} aria-labelledby={title && id ? `${id}-t` : undefined} id={id}>
+  {(eyebrow || title || lead) && (
+    <header class="section-head">
+      {eyebrow && <p class="eyebrow">{eyebrow}</p>}
+      {title && <h2 class="h-title" id={id ? `${id}-t` : undefined}>{title}</h2>}
+      {lead && <p class="lead">{lead}</p>}
+    </header>
+  )}
+  <slot />
+</section>
+<style>
+  .section { padding-block: var(--s-8); scroll-margin-top: var(--s-8); }
+  @media (min-width: 900px) { .section { padding-block: var(--s-9); } }
+  .section-head { margin-bottom: var(--s-7); display: grid; gap: var(--s-3); }
+</style>

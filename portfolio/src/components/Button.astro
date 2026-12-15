@@ -1,0 +1,26 @@
+---
+// The one button: raised by default, pressed-in on :active. `primary` carries the accent.
+import Arrow from './Arrow.astro';
+interface Props { href: string; variant?: 'primary' | 'secondary'; external?: boolean; arrow?: boolean; class?: string; }
+const { href, variant = 'secondary', external = false, arrow = false, class: extra } = Astro.props;
+---
+<a class:list={['btn', `btn-${variant}`, extra]} href={href} {...(external ? { target: '_blank', rel: 'noopener noreferrer' } : {})}>
+  <slot />{external && <span class="sr-only"> (opens in a new tab)</span>}
+  {arrow && <Arrow dir={external ? 'out' : 'right'} size="1.1em" />}
+</a>
+<style>
+  .btn {
+    display: inline-flex; align-items: center; justify-content: center; gap: var(--s-2);
+    min-height: 3rem; padding: 0 var(--s-5); border-radius: var(--r-pill);
+    font-family: var(--font-dot); font-weight: 700; font-size: 1.05rem; letter-spacing: .02em; line-height: 1;
+    text-decoration: none; cursor: pointer; touch-action: manipulation;
+    transition: box-shadow var(--t-base) var(--ease-out), transform var(--t-fast), color var(--t-fast);
+  }
+  .btn-secondary { background: var(--surface); color: var(--text); box-shadow: var(--elev-1); }
+  .btn-primary { background: var(--accent); color: var(--accent-ink); box-shadow: var(--elev-1); }
+  .btn:hover { box-shadow: var(--elev-2); }
+  .btn:active { box-shadow: var(--sunk-1); transform: translateY(1px); }
+  .btn-primary:active { box-shadow: inset 3px 3px 7px rgb(0 0 0 / .35); }
+  .btn:focus-visible { outline-offset: 4px; border-radius: var(--r-pill); }
+  @media (prefers-reduced-motion: reduce) { .btn { transition: none; } .btn:active { transform: none; } }
+</style>

@@ -1,20 +1,18 @@
 ---
-// The world's link marker: a hairline circle carrying an arrow, drawn in the site's stroke weight.
+// Link marker: a plain arrow that nudges on hover.
 interface Props { dir?: 'right' | 'out'; size?: string; }
 const { dir = 'right', size = '1em' } = Astro.props;
 ---
-<svg class={`arrow arrow-${dir}`} viewBox="0 0 32 32" width={size} height={size} fill="none" stroke="currentColor" stroke-width="1.1" stroke-linecap="round" aria-hidden="true">
-  <circle cx="16" cy="16" r="15" />
+<svg class={`arrow arrow-${dir}`} viewBox="0 0 24 24" width={size} height={size} fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
   {dir === 'right'
-    ? <path class="mark" d="M9 16 H22 M17 11 L22 16 L17 21" />
-    : <path class="mark" d="M11 21 L21 11 M13 11 H21 V19" />}
+    ? <path class="mark" d="M5 12h14M13 6l6 6-6 6" />
+    : <path class="mark" d="M7 17L17 7M9 7h8v8" />}
 </svg>
 <style>
-  .arrow { display: inline-block; vertical-align: -.12em; flex: none; }
-  /* the arrow nudges inside its still circle; units are the viewBox's, about 2px and 1.5px on screen */
+  .arrow { display: inline-block; vertical-align: -.15em; flex: none; }
   @media (prefers-reduced-motion: no-preference) {
-    .mark { transition: transform .15s var(--ease-out); }
-    :global(a:hover) .arrow-right .mark, :global(a:focus-visible) .arrow-right .mark { transform: translate(4px, 0); }
-    :global(a:hover) .arrow-out .mark, :global(a:focus-visible) .arrow-out .mark { transform: translate(3px, -3px); }
+    .mark { transition: transform var(--t-fast) var(--ease-out); }
+    :global(a:hover) .arrow-right .mark { transform: translateX(3px); }
+    :global(a:hover) .arrow-out .mark { transform: translate(2px, -2px); }
   }
 </style>

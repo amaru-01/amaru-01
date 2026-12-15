@@ -18,23 +18,26 @@ const alt = image?.alt && !/^[\w-]+$/.test(image.alt) ? image.alt : title; // fi
 {src && (
   <figure class:list={['figure', { framed, uniform }]}>
     {link
-      ? <a href={full} aria-label={lightbox ? `Open ${title} in viewer` : `Open ${title} at full size`} data-lightbox={lightbox ? 'true' : undefined} data-lightbox-src={lightbox ? full : undefined} data-lightbox-alt={lightbox ? alt : undefined} data-lightbox-title={lightbox ? title : undefined} data-lightbox-description={lightbox ? description : undefined} data-lightbox-note={lightbox ? note : undefined} data-lightbox-ratio={lightbox ? imgRatio(image) : undefined}><img data-unfold src={src} srcset={srcset} sizes={sizes} alt={alt} width={width} height={h} loading={eager ? 'eager' : 'lazy'} decoding="async" /></a>
-      : <img data-unfold src={src} srcset={srcset} sizes={sizes} alt={alt} width={width} height={h} loading={eager ? 'eager' : 'lazy'} decoding="async" />}
+      ? <a href={full} aria-label={lightbox ? `Open ${title} in viewer` : `Open ${title} at full size`} data-lightbox={lightbox ? 'true' : undefined} data-lightbox-src={lightbox ? full : undefined} data-lightbox-alt={lightbox ? alt : undefined} data-lightbox-title={lightbox ? title : undefined} data-lightbox-description={lightbox ? description : undefined} data-lightbox-note={lightbox ? note : undefined} data-lightbox-ratio={lightbox ? imgRatio(image) : undefined}><img src={src} srcset={srcset} sizes={sizes} alt={alt} width={width} height={h} loading={eager ? 'eager' : 'lazy'} decoding="async" /></a>
+      : <img src={src} srcset={srcset} sizes={sizes} alt={alt} width={width} height={h} loading={eager ? 'eager' : 'lazy'} decoding="async" />}
     <figcaption>
-      {no !== undefined && <span class="plate-no">Pl. {no}&ensp;</span>}
+      {no !== undefined && <span class="plate-no">No. {no}&ensp;</span>}
       <span class="t">{title}</span>{note && <span>, {note}</span>}
     </figcaption>
   </figure>
 )}
 
 <style>
-  .framed { border: 1px solid var(--rule-soft); padding: .75rem .75rem .6rem; width: fit-content; max-width: 100%; }
-  .framed figcaption { margin-top: .5rem; }
+  .figure { margin: 0; }
+  .framed { padding: var(--s-3); border-radius: var(--r-md); background: var(--surface); box-shadow: var(--elev-2); width: fit-content; max-width: 100%; }
+  .figure img { display: block; width: 100%; height: auto; border-radius: var(--r-sm); background: var(--surface-sunk); }
+  .figure figcaption { margin-top: var(--s-3); font-size: .9375rem; color: var(--text-muted); }
   .figure.uniform { width: 100%; max-width: 24rem; }
   .uniform img { aspect-ratio: 4 / 3; object-fit: cover; }
-  .t { color: var(--ink); font-family: var(--font-display); font-style: italic; }
-  a { display: block; }
+  .plate-no { font-family: var(--font-dot); font-weight: 700; }
+  .t { color: var(--text); font-family: var(--font-dot); font-weight: 700; }
+  a { display: block; border-radius: var(--r-sm); }
   a[data-lightbox] img { cursor: zoom-in; }
-  img { transition: opacity .3s; }
+  img { transition: opacity var(--t-base); }
   a:hover img { opacity: .92; }
 </style>

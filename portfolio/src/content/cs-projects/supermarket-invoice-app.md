@@ -7,4 +7,3 @@ tech: [Next.js, TypeScript, Tailwind CSS, Neon Postgres, Neon Auth]
 source: https://github.com/amaru-01/supermarket-invoice-app
 order: 1
 ---
-Runs locally; not yet deployed (per the repository README).

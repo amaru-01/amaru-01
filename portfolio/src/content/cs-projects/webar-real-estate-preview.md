@@ -9,4 +9,3 @@ source: https://github.com/amaru-01/webar-real-estate-preview
 status: prototype
 order: 4
 ---
-Prototype: the model is a screen-space overlay, not ground-anchored AR.

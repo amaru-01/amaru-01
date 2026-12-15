@@ -1,0 +1,45 @@
+---
+// A GitHub-style contribution calendar, one cell per day for the last year, from assets/contribution-days.json.
+import { getActivity } from '../lib/activity';
+import { buildCalendar } from '../lib/grid';
+
+const activity = await getActivity();
+const cal = activity ? buildCalendar(activity) : null;
+const CELL = 11, GAP = 3, STEP = CELL + GAP, LEFT = 0, TOP = 18;
+const width = cal ? cal.weeks * STEP - GAP : 0;
+const height = TOP + 7 * STEP - GAP;
+const label = cal ? `Contribution calendar: ${cal.total} public contributions on ${cal.activeDays} days in the last year.` : '';
+---
+{cal && (
+  <figure class="grid-fig">
+    <svg viewBox={`0 0 ${width} ${height}`} role="img" aria-label={label} class="cal">
+      {cal.months.map((m) => <text x={LEFT + m.week * STEP} y="9" class="m">{m.label}</text>)}
+      {cal.cells.map((c) => (
+        <rect x={LEFT + c.week * STEP} y={TOP + c.day * STEP} width={CELL} height={CELL} rx="3" class={`c l${c.level}`} style={`--d:${c.week}`} />
+      ))}
+    </svg>
+    <figcaption>
+      <span class="summary">{cal.total} public contributions in the last year</span>
+      <span class="legend" aria-hidden="true">Less
+        {[0, 1, 2, 3, 4].map((l) => <svg width="12" height="12" viewBox="0 0 12 12"><rect width="12" height="12" rx="3" class={`c l${l}`} /></svg>)}
+      More</span>
+    </figcaption>
+  </figure>
+)}
+<style>
+  .grid-fig { margin: 0; }
+  .cal { display: block; width: 100%; height: auto; overflow: visible; }
+  .m { font: 600 8px var(--font-sans); fill: var(--text-muted); }
+  .c { fill: var(--grid-off); }
+  .l1 { fill: color-mix(in srgb, var(--accent) 30%, var(--grid-off)); }
+  .l2 { fill: color-mix(in srgb, var(--accent) 55%, var(--grid-off)); }
+  .l3 { fill: color-mix(in srgb, var(--accent) 80%, var(--grid-off)); }
+  .l4 { fill: var(--accent); }
+  figcaption { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: var(--s-2) var(--s-4); margin-top: var(--s-4); font-size: .875rem; color: var(--text-muted); }
+  .legend { display: inline-flex; align-items: center; gap: var(--s-1); }
+  .legend svg { display: block; }
+  @media (prefers-reduced-motion: no-preference) {
+    .cal .c { animation: cell .5s var(--ease-out) backwards; animation-delay: calc(var(--d, 0) * 14ms); }
+  }
+  @keyframes cell { from { opacity: 0; transform: scale(.4); transform-box: fill-box; transform-origin: center; } }
+</style>

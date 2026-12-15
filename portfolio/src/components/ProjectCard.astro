@@ -1,0 +1,36 @@
+---
+// A featured-project card: hero screenshot (or a dot-matrix tile when there is none), title, summary and stack.
+// Every card opens the project's overview page, never an external link.
+import { Image } from 'astro:assets';
+import Card from './Card.astro';
+import { getCover } from '../lib/covers';
+import type { CodeProjectItem } from '../lib/code-projects';
+
+interface Props { project: CodeProjectItem; index?: number; }
+const { project: p, index = 0 } = Astro.props;
+const cover = getCover(p.slug);
+const initials = p.title.split(/\s+/).filter(Boolean).slice(0, 2).map((w) => w[0]).join('').toUpperCase();
+const status = p.caseStudy?.entry.data.status === 'live' ? 'Live' : p.caseStudy?.entry.data.status === 'prototype' ? 'Prototype' : p.caseStudy?.entry.data.status ? 'In development' : p.demo ? 'Live' : undefined;
+---
+<Card tag="li" href={`/computer-science/${p.slug}`} label={p.title} class="project rise" style={`--i:${index}`}>
+  <div class="media">
+    {cover
+      ? <Image class="shot" src={cover} alt={`${p.title}`} widths={[420, 640, 900]} sizes="(min-width: 1024px) 24vw, (min-width: 640px) 45vw, 100vw" />
+      : <span class="tile dot" aria-hidden="true">{initials}</span>}
+  </div>
+  <div class="body">
+    {status && <p class="eyebrow status">{status}</p>}
+    <h3 class="h-card">{p.title}</h3>
+    <p class="muted summary">{p.summary}</p>
+    {p.tech.length > 0 && <ul class="chip-list">{p.tech.slice(0, 4).map((t) => <li class="chip">{t}</li>)}</ul>}
+  </div>
+</Card>
+<style>
+  .project { display: flex; flex-direction: column; gap: var(--s-4); padding: var(--s-3); list-style: none; }
+  .media { border-radius: var(--r-sm); overflow: hidden; box-shadow: var(--sunk-1); background: var(--surface-sunk); aspect-ratio: 16 / 10; display: grid; place-items: center; }
+  .media :global(.shot) { width: 100%; height: 100%; object-position: top; }
+  .tile { font-size: 3.5rem; color: var(--text-muted); letter-spacing: .06em; }
+  .body { display: grid; gap: var(--s-3); padding: var(--s-2) var(--s-3) var(--s-3); align-content: start; flex: 1; }
+  .status { font-size: .8125rem; }
+  .summary { margin: 0; display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; font-size: .9375rem; line-height: 1.55; }
+</style>

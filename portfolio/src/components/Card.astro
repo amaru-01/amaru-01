@@ -1,0 +1,18 @@
+---
+// The one card. Raised surface; as a link it lifts on hover and presses in on :active.
+interface Props { href?: string; external?: boolean; tag?: 'div' | 'article' | 'li'; inset?: boolean; class?: string; label?: string; style?: string; }
+const { href, external = false, tag: Tag = 'div', inset = false, class: extra, label, style } = Astro.props;
+---
+<Tag class:list={['card', { 'card-link': !!href, 'card-inset': inset }, extra]} style={style}>
+  {href && <a class="card-hit" href={href} aria-label={label && external ? `${label} (opens in a new tab)` : label} {...(external ? { target: '_blank', rel: 'noopener noreferrer' } : {})}></a>}
+  <slot />
+</Tag>
+<style>
+  .card { position: relative; background: var(--surface); border-radius: var(--r-md); box-shadow: var(--elev-2); padding: var(--s-5); transition: box-shadow var(--t-base) var(--ease-out), transform var(--t-base) var(--ease-out); }
+  .card-inset { background: var(--surface-sunk); box-shadow: var(--sunk-2); }
+  .card-hit { position: absolute; inset: 0; border-radius: inherit; z-index: 1; }
+  .card-link:hover { box-shadow: var(--elev-3); transform: translateY(-2px); }
+  .card-link:has(.card-hit:active) { box-shadow: var(--sunk-2); transform: none; }
+  .card-hit:focus-visible { outline-offset: 4px; border-radius: var(--r-md); }
+  @media (prefers-reduced-motion: reduce) { .card { transition: none; } .card-link:hover { transform: none; } }
+</style>
