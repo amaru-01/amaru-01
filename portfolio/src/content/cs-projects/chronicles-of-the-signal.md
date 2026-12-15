@@ -7,4 +7,7 @@ tech: [Godot 4, GDScript, HTML5/WebAssembly]
 source: https://github.com/amaru-01/chronicles_of_the_signal
 status: in development
 order: 3
+cover: ./images/chronicles.png
+coverAlt: Title screen of Chronicles of the Signal
+coverRepo: https://github.com/amaru-01/chronicles_of_the_signal
 ---

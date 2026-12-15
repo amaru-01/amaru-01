@@ -2,7 +2,8 @@
 import { render } from 'astro:content';
 import { Image } from 'astro:assets';
 import Base from '../../layouts/Base.astro';
-import Arrow from '../../components/Arrow.astro';
+import Button from '../../components/Button.astro';
+import Card from '../../components/Card.astro';
 import { site } from '../../lib/site';
 import { getCodeProjects, type CodeProjectItem } from '../../lib/code-projects';
 
@@ -11,71 +12,65 @@ export async function getStaticPaths() {
   const withNotes = all.filter((p) => p.caseStudy);
   return withNotes.map((p, i) => ({
     params: { slug: p.caseStudy!.id },
-    props: { project: p, no: all.indexOf(p) + 1, next: withNotes[(i + 1) % withNotes.length] },
+    props: { project: p, next: withNotes[(i + 1) % withNotes.length] },
   }));
 }
 
-const { project, no, next } = Astro.props as { project: CodeProjectItem; no: number; next: CodeProjectItem };
+const { project, next } = Astro.props as { project: CodeProjectItem; next: CodeProjectItem };
 const entry = project.caseStudy!.entry;
 const d = { ...entry.data, title: project.title, summary: project.summary, tech: project.tech, demo: project.demo };
 const { Content } = await render(entry);
 const status = d.status === 'live' ? 'Live' : d.status === 'prototype' ? 'Prototype' : d.status ? 'In development' : undefined;
+const repoName = d.coverRepo?.replace('https://github.com/', '');
+const facts = [
+  d.problem && { k: 'Problem', v: d.problem },
+  d.role && { k: 'My role', v: d.role },
+  d.tech.length > 0 && { k: 'Stack', v: d.tech.join(' · ') },
+  status && { k: 'Status', v: status },
+].filter(Boolean) as { k: string; v: string }[];
 ---
 <Base title={d.title} description={d.summary}>
   <article class="wrap">
-    <header class="head">
-      <p class="plate-no no">Pl. {no}</p>
-      <h1 class="display">{d.title}</h1>
-      <p class="summary">{d.summary}</p>
-      <div class="actions">
-        {d.demo && <a class="arch arch-primary" href={d.demo} target="_blank" rel="noopener noreferrer">Open the live demo<span class="sr-only"> (opens in a new tab)</span> <Arrow dir="out" /></a>}
-        <a class="link label ask" href={`mailto:${site.email}?subject=${encodeURIComponent(d.title)}`}>Ask me about this project</a>
+    <header class="head stack">
+      <p class="eyebrow">Case notes</p>
+      <h1 class="h-display">{d.title}</h1>
+      <p class="lead">{d.summary}</p>
+      <div class="cluster">
+        {d.demo && <Button href={d.demo} variant="primary" external arrow>Open the live demo</Button>}
+        {d.source && <Button href={d.source} external>Source on GitHub</Button>}
+        <Button href={`mailto:${site.email}?subject=${encodeURIComponent(d.title)}`}>Ask me about this</Button>
       </div>
     </header>
 
     {d.cover && (
-      <figure class="figure shot">
-        <Image src={d.cover} alt={d.coverAlt ?? `${d.title} screenshot`} widths={[800, 1400, 2000]} sizes="100vw" loading="eager" />
-        <figcaption><span class="plate-no">Pl. {no}</span>&ensp;{d.title}</figcaption>
+      <figure class="cover">
+        <div class="frame sunk"><Image class="shot" src={d.cover} alt={d.coverAlt ?? `${d.title} screenshot`} widths={[800, 1400, 2000]} sizes="(min-width: 1216px) 1100px, 100vw" loading="eager" /></div>
+        {repoName && <figcaption class="muted">Screenshot from the <a class="link" href={d.coverRepo} rel="noopener">{repoName}</a> README.</figcaption>}
       </figure>
     )}
 
-    <svg class="rule" viewBox="0 0 1200 40" preserveAspectRatio="none" aria-hidden="true">
-      <path data-draw d="M0 30 C400 30 800 24 1200 2" fill="none" style="stroke:var(--rule)" stroke-width="1" vector-effect="non-scaling-stroke" />
-    </svg>
-
-    <dl class="spec">
-      {d.problem && <div><dt class="label">Problem</dt><dd>{d.problem}</dd></div>}
-      {d.role && <div><dt class="label">My role</dt><dd>{d.role}</dd></div>}
-      {d.tech.length > 0 && <div><dt class="label">Stack</dt><dd>{d.tech.join(' · ')}</dd></div>}
-      {status && <div><dt class="label">Status</dt><dd>{status}</dd></div>}
+    <dl class="facts">
+      {facts.map((f) => <Card tag="div"><dt class="eyebrow">{f.k}</dt><dd>{f.v}</dd></Card>)}
     </dl>
 
-    <div class="notes measure"><Content /></div>
+    <div class="notes measure muted"><Content /></div>
 
     <nav class="next" aria-label="More projects">
-      <a class="display ease-line" href={`/computer-science/${next.caseStudy!.id}`}>Next: {next.title} <Arrow size=".8em" /></a>
-      <a class="link label more" href="/computer-science">All projects</a>
+      <Button href={`/computer-science/${next.caseStudy!.id}`} variant="primary" arrow>Next: {next.title}</Button>
+      <Button href="/computer-science">All projects</Button>
     </nav>
   </article>
 </Base>
-
 <style>
-  .head { padding-top: 4rem; }
-  .no { font-size: 1.5rem; }
-  .ask { align-self: center; margin-left: .5rem; }
-  h1 { font-size: clamp(3rem, 8vw, 6.5rem); margin-top: .25rem; }
-  .summary { margin-top: 1.5rem; font-size: 1.35rem; line-height: 1.45; max-width: 46ch; }
-  .actions { display: flex; flex-wrap: wrap; gap: 1rem; margin-top: 2rem; }
-  .shot { margin-top: 3.5rem; }
-  .shot :global(img) { width: 100%; height: auto; display: block; }
-  .rule { width: 100%; height: 40px; display: block; margin-top: 3rem; }
-  .spec { display: grid; gap: 1.75rem 3rem; margin: 1.5rem 0 0; }
-  @media (min-width: 900px) { .spec { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
-  .spec dd { margin: .3rem 0 0; font-size: 1.15rem; max-width: 48ch; }
-  .notes { margin-top: 2.5rem; color: var(--graphite); }
+  .head { padding-block: var(--s-8) var(--s-6); }
+  .head :global(.cluster) { margin-top: var(--s-5); }
+  .cover { margin: var(--s-5) 0 0; }
+  .frame { padding: var(--s-3); border-radius: var(--r-lg); box-shadow: var(--sunk-2); }
+  .frame :global(.shot) { border-radius: var(--r-md); }
+  .cover figcaption { margin-top: var(--s-3); font-size: .875rem; }
+  .facts { display: grid; gap: var(--s-5); margin: var(--s-7) 0 0; grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr)); }
+  .facts dd { margin: var(--s-2) 0 0; }
+  .notes { margin-top: var(--s-7); }
   .notes:empty { display: none; }
-  .next { margin-top: 5rem; border-top: 1px solid var(--rule); padding-top: 1.25rem; display: grid; gap: .25rem; }
-  .next .display { font-size: clamp(2rem, 4.5vw, 3.5rem); text-underline-offset: .12em; width: fit-content; }
-  .more { margin-top: 1rem; }
+  .next { margin-top: var(--s-8); display: flex; flex-wrap: wrap; gap: var(--s-4); padding-bottom: var(--s-4); }
 </style>

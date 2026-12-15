@@ -17,6 +17,8 @@ const csProjects = defineCollection({
       // Optional screenshot, e.g. cover: ./images/supermarket.png (shown only when present)
       cover: image().optional(),
       coverAlt: z.string().optional(),
+      // Repo whose README the screenshot was taken from (credited on the card)
+      coverRepo: z.url().optional(),
       order: z.number().default(100),
     }),
 });

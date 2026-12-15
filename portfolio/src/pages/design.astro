@@ -14,17 +14,17 @@ let n = 0;
 ---
 <Base title="Design" description="2D and 3D design by Paul Kimaru.">
   <div class="wrap">
-    <PageHeading title="Design" lead="Flat and three-dimensional work: identity, illustration, layout and rendered form." />
+    <PageHeading eyebrow="Design" title="Flat and 3D work" lead="Flat and three-dimensional work: identity, illustration, layout and rendered form." />
     {sections.length === 0 ? (
       <p class="measure">Design work is being added. Meanwhile, see the <a class="link" href="/computer-science">code</a> or the <a class="link" href="/photography">photography</a>.</p>
     ) : sections.map((s) => (
       <section aria-labelledby={s.id} class="sec">
-        <h2 id={s.id} class="display h">{s.title}</h2>
+        <h2 id={s.id} class="h-title h">{s.title}</h2>
         <div class="grid">
           {s.items.map((p) => (
             <div class="item">
               <Figure image={p.coverImage} title={p.title} no={++n} note={p.tools?.slice(0, 3).join(', ')} description={p.summary} width={800} sizes="(min-width: 1024px) 24rem, (min-width: 640px) 45vw, 100vw" uniform lightbox />
-              {p.summary && <p class="graphite sum">{p.summary}</p>}
+              {p.summary && <p class="muted sum">{p.summary}</p>}
             </div>
           ))}
         </div>
@@ -35,15 +35,15 @@ let n = 0;
 </Base>
 
 <style>
-  .sec + .sec { margin-top: 5rem; }
-  .h { font-size: clamp(2rem, 4vw, 3rem); border-bottom: 1px solid var(--rule); padding-bottom: .75rem; margin-bottom: 2rem; }
-  .grid { display: grid; gap: 3.5rem 1.5rem; grid-template-columns: minmax(0, 1fr); align-items: start; }
+  .sec + .sec { margin-top: var(--s-9); }
+  .h { margin-bottom: var(--s-6); }
+  .grid { display: grid; gap: var(--s-7) var(--s-5); grid-template-columns: minmax(0, 1fr); align-items: start; }
   @media (min-width: 640px) {
-    .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 3.5rem 2rem; }
+    .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--s-7) var(--s-6); }
   }
   @media (min-width: 1024px) {
     .grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
   }
   .item { min-width: 0; }
-  .sum { margin-top: .4rem; font-size: 1rem; max-width: 52ch; }
+  .sum { margin-top: var(--s-2); font-size: .9375rem; max-width: 52ch; }
 </style>

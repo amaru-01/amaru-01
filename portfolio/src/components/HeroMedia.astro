@@ -1,0 +1,16 @@
+---
+// The hero's right-hand slot, sunk into the page like a screen. It shows the photo when site.heroPhoto is set
+// (drop the file in public/ and set the path in src/lib/site.ts); until then it shows the contribution calendar.
+import { site } from '../lib/site';
+import ContributionGrid from './ContributionGrid.astro';
+---
+<div class="media sunk">
+  {site.heroPhoto
+    ? <img class="photo" src={site.heroPhoto} alt={site.heroPhotoAlt} width="720" height="720" loading="eager" decoding="async" />
+    : <ContributionGrid />}
+</div>
+<style>
+  .media { padding: var(--s-5); border-radius: var(--r-lg); box-shadow: var(--sunk-2); display: grid; align-content: center; }
+  @media (min-width: 1024px) { .media { aspect-ratio: 1; padding: var(--s-6); } }
+  .photo { display: block; width: 100%; height: auto; aspect-ratio: 1; object-fit: cover; border-radius: var(--r-md); }
+</style>

@@ -1,21 +1,17 @@
 ---
 import Base from '../layouts/Base.astro';
+import Button from '../components/Button.astro';
 ---
 <Base title="Not found">
   <div class="wrap">
-    <section class="nf">
-      <p class="plate-no">404</p>
-      <h1 class="display">This page folded away.</h1>
-      <p class="graphite lead">It doesn't exist or has moved. The work is still where it was.</p>
-      <p class="actions"><a class="arch arch-primary" href="/">Back home</a><a class="arch arch-secondary" href="/computer-science">See the code</a></p>
+    <section class="nf stack">
+      <p class="eyebrow">404</p>
+      <h1 class="h-display">Nothing here.</h1>
+      <p class="lead">It doesn't exist or has moved. The work is still where it was.</p>
+      <div class="cluster"><Button href="/" variant="primary" arrow>Back home</Button><Button href="/computer-science">See the code</Button></div>
     </section>
   </div>
 </Base>
-
 <style>
-  .nf { padding: 6rem 0 2rem; max-width: 46rem; }
-  .plate-no { font-size: 1.5rem; }
-  h1 { font-size: clamp(3rem, 8vw, 6rem); margin-top: .5rem; }
-  .lead { margin-top: 1.25rem; font-size: 1.25rem; }
-  .actions { margin-top: 2rem; display: flex; flex-wrap: wrap; gap: 1rem; }
+  .nf { padding: var(--s-9) 0 var(--s-8); max-width: 46rem; }
 </style>

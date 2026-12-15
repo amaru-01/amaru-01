@@ -3,7 +3,7 @@ import Base from '../layouts/Base.astro';
 import PageHeading from '../components/PageHeading.astro';
 import Figure from '../components/Figure.astro';
 import Lightbox from '../components/Lightbox.astro';
-import Arrow from '../components/Arrow.astro';
+import Button from '../components/Button.astro';
 import { site } from '../lib/site';
 import { getProjectsByCategory } from '../lib/sanity';
 
@@ -11,7 +11,7 @@ const photos = await getProjectsByCategory('photography');
 ---
 <Base title="Photography" description="A selection of photographs by Paul Kimaru, with the full body of work on T.C.O.A Photography.">
   <div class="wrap">
-    <PageHeading title="Photography" lead="A short selection. The full body of work lives at T.C.O.A Photography." />
+    <PageHeading eyebrow="Photography" title="A short selection" lead="A short selection. The full body of work lives at T.C.O.A Photography." />
     {photos.length > 0 && (
       <div class="wall">
         {photos.map((p, i) => (
@@ -22,22 +22,21 @@ const photos = await getProjectsByCategory('photography');
       </div>
     )}
     <div class="out">
-      <p class="display">See the full collection.</p>
-      <a class="arch arch-primary" href={site.photographyUrl} rel="noopener">Visit T.C.O.A Photography <Arrow dir="out" /></a>
+      <p class="h-title">See the full collection.</p>
+      <Button href={site.photographyUrl} variant="primary" external arrow>Visit T.C.O.A Photography</Button>
     </div>
   </div>
   <Lightbox />
 </Base>
 
 <style>
-  .wall { display: grid; gap: 3rem 1.5rem; grid-template-columns: minmax(0, 1fr); align-items: start; }
+  .wall { display: grid; gap: var(--s-7) var(--s-5); grid-template-columns: minmax(0, 1fr); align-items: start; }
   @media (min-width: 640px) {
-    .wall { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 3rem 2rem; }
+    .wall { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--s-7) var(--s-6); }
   }
   @media (min-width: 1024px) {
     .wall { grid-template-columns: repeat(3, minmax(0, 1fr)); }
   }
   .item { min-width: 0; }
-  .out { margin-top: 3rem; border-top: 1px solid var(--rule); padding-top: 2rem; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 1.5rem; }
-  .out .display { font-size: clamp(2rem, 4vw, 3rem); }
+  .out { margin: var(--s-8) 0; padding: var(--s-6); border-radius: var(--r-lg); box-shadow: var(--sunk-2); background: var(--surface-sunk); display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--s-5); }
 </style>
