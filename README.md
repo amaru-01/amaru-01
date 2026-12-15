@@ -20,6 +20,8 @@
   `TypeScript` · `React` · `Three.js` · `WebAR`
 - **[VeriDose](https://prescription-qr-app.vercel.app)** — Privacy-first app for scanning prescription QR codes, validating medication details, and monitoring drug safety.  
   `Next.js` · `React` · `TypeScript` · `Firebase`
+- **AutoLens Kenya** — Flutter app with a FastAPI backend that gives Kenyan used-car buyers and dealers a car valuation, damage detection and a trust report.  
+  `Flutter` · `FastAPI` · `PostgreSQL` · `Python`
 - **Chronicles of the Signal** — Narrative-driven 2D RPG exploring two overlapping worlds.  
   `Godot 4` · `GDScript`
 

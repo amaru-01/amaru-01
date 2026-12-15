@@ -14,7 +14,7 @@ import { buildCalendar } from '../lib/grid';
 
 const projects = await getCodeProjects();
 const cmsCode = (await getProjectsByCategory('cs')).length;
-const featured = projects.slice(0, 4);
+const featured = projects.slice(0, 6);
 
 // Stats are derived from real data only: the project list and the public contribution calendar.
 const activity = await getActivity();
@@ -92,7 +92,7 @@ const stats = [
   .stats li { display: grid; gap: var(--s-1); }
   .num { font-size: clamp(2.25rem, 5vw, 3.25rem); line-height: 1; }
   .stats .muted { font-size: .875rem; }
-  .projects { list-style: none; margin: 0; padding: 0; grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr)); }
+  .projects { list-style: none; margin: 0; padding: 0; }
   .more { margin-top: var(--s-7); }
   .services { list-style: none; margin: 0; padding: 0; }
   .service { display: grid; gap: var(--s-3); align-content: start; padding: var(--s-6) var(--s-5); }
