@@ -11,4 +11,9 @@
   // Enables `wrangler preview`, which Workers Builds runs for non-production
   // branches (PR preview links). Empty is enough: assets stay top-level.
   "previews": {}
+  // Deploys come from Cloudflare Workers Builds on pushes to main. The contribution
+  // calendar is baked in at build time from ../assets/contribution-days.json, which the
+  // daily "Update contribution activity chart" workflow commits. Keep that file in the
+  // Workers Builds "build watch paths" (dashboard), or the site will not rebuild when
+  // the data refreshes.
 }
