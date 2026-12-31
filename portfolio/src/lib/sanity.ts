@@ -30,6 +30,7 @@ export interface Project {
   sourceUrl?: string;
   client?: string;
   featured?: boolean;
+  createdAt?: string;
 }
 
 /** Responsive image URL (WebP, width-capped). Without a height the image keeps its own proportions. */
@@ -40,7 +41,7 @@ export function imgUrl(src: SanityImage, width = 800, height?: number): string |
   return b.url();
 }
 
-const fields = `_id, title, "slug": slug.current, category, summary, coverImage, "gallery": coalesce(gallery, []), "tools": coalesce(tools, []), role, demoUrl, sourceUrl, client, featured`;
+const fields = `_id, title, "slug": slug.current, category, summary, coverImage, "gallery": coalesce(gallery, []), "tools": coalesce(tools, []), role, demoUrl, sourceUrl, client, featured, "createdAt": _createdAt`;
 
 /** Returns [] when the CMS isn't configured or unreachable, so the site still builds. */
 const cache = new Map<string, Promise<Project[]>>();

@@ -1,9 +1,9 @@
 ---
 // The one card. Raised surface; as a link it lifts on hover and presses in on :active.
-interface Props { href?: string; external?: boolean; tag?: 'div' | 'article' | 'li'; inset?: boolean; class?: string; label?: string; style?: string; }
-const { href, external = false, tag: Tag = 'div', inset = false, class: extra, label, style } = Astro.props;
+interface Props { href?: string; external?: boolean; tag?: 'div' | 'article' | 'li'; inset?: boolean; class?: string; label?: string; style?: string; hidden?: boolean; }
+const { href, external = false, tag: Tag = 'div', inset = false, class: extra, label, style, hidden } = Astro.props;
 ---
-<Tag class:list={['card', { 'card-link': !!href, 'card-inset': inset }, extra]} style={style}>
+<Tag class:list={['card', { 'card-link': !!href, 'card-inset': inset }, extra]} style={style} hidden={hidden}>
   {href && <a class="card-hit" href={href} aria-label={label && external ? `${label} (opens in a new tab)` : label} {...(external ? { target: '_blank', rel: 'noopener noreferrer' } : {})}></a>}
   <slot />
 </Tag>

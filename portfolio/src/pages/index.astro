@@ -5,7 +5,7 @@ import Card from '../components/Card.astro';
 import Section from '../components/Section.astro';
 import Icon from '../components/Icon.astro';
 import HeroMedia from '../components/HeroMedia.astro';
-import ProjectCard from '../components/ProjectCard.astro';
+import CodeProjectList from '../components/CodeProjectList.astro';
 import { site, services } from '../lib/site';
 import { getProjectsByCategory } from '../lib/sanity';
 import { getCodeProjects } from '../lib/code-projects';
@@ -14,7 +14,6 @@ import { buildCalendar } from '../lib/grid';
 
 const projects = await getCodeProjects();
 const cmsCode = (await getProjectsByCategory('cs')).length;
-const featured = projects.slice(0, 6);
 
 // Stats are derived from real data only: the project list and the public contribution calendar.
 const activity = await getActivity();
@@ -50,10 +49,8 @@ const stats = [
       </ul>
     </section>
 
-    <Section id="work" eyebrow="Selected work" title="Projects I'm proudest of" lead="Each one links to what it solves, my part in it and the stack, with the live demo where there is one.">
-      <ul class="grid-cards projects">
-        {featured.map((p, i) => <ProjectCard project={p} index={i} />)}
-      </ul>
+    <Section id="work" eyebrow="Selected work" title="What I've been building" lead="Each one links to what it solves, my part in it and the stack, with the live demo where there is one.">
+      <CodeProjectList limit={3} />
       <p class="more"><Button href="/computer-science" arrow>All {projects.length + cmsCode} projects</Button></p>
     </Section>
 
@@ -92,7 +89,6 @@ const stats = [
   .stats li { display: grid; gap: var(--s-1); }
   .num { font-size: clamp(2.25rem, 5vw, 3.25rem); line-height: 1; }
   .stats .muted { font-size: .875rem; }
-  .projects { list-style: none; margin: 0; padding: 0; }
   .more { margin-top: var(--s-7); }
   .services { list-style: none; margin: 0; padding: 0; }
   .service { display: grid; gap: var(--s-3); align-content: start; padding: var(--s-6) var(--s-5); }

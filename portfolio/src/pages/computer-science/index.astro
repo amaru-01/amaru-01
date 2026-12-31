@@ -1,39 +1,24 @@
 ---
 import Base from '../../layouts/Base.astro';
 import PageHeading from '../../components/PageHeading.astro';
-import ProjectCard from '../../components/ProjectCard.astro';
-import Card from '../../components/Card.astro';
+import CodeProjectList from '../../components/CodeProjectList.astro';
 import { site } from '../../lib/site';
 import { getProjectsByCategory } from '../../lib/sanity';
 import { getCodeProjects } from '../../lib/code-projects';
 
-// README featured projects lead, then the other case studies; CMS code projects follow.
-const projects = await getCodeProjects();
-const cmsProjects = await getProjectsByCategory('cs');
+const count = (await getCodeProjects()).length + (await getProjectsByCategory('cs')).length;
 ---
 <Base title="Code" description="Software projects by Paul Kimaru: what each one solves, his role and the stack.">
   <div class="wrap">
     <PageHeading eyebrow="Code" title="Software I've built" lead="What each project solves, my part in it, and what it runs on." />
 
-    {projects.length + cmsProjects.length === 0 ? (
+    {count === 0 ? (
       <p class="measure">Projects are being written up. In the meantime, the code is on <a class="link" href={site.github}>GitHub</a>.</p>
     ) : (
-      <ul class="grid-cards list">
-        {projects.map((p, i) => <ProjectCard project={p} index={i} />)}
-        {cmsProjects.map((p) => (
-          <Card tag="li" href={p.demoUrl} external label={p.title}>
-            <div class="stack">
-              {p.client && <p class="eyebrow">{p.client}</p>}
-              <h2 class="h-card">{p.title}</h2>
-              {p.summary && <p class="muted">{p.summary}</p>}
-              {(p.tools?.length ?? 0) > 0 && <ul class="chip-list">{p.tools!.slice(0, 4).map((t) => <li class="chip">{t}</li>)}</ul>}
-            </div>
-          </Card>
-        ))}
-      </ul>
+      <div class="list"><CodeProjectList /></div>
     )}
   </div>
 </Base>
 <style>
-  .list { list-style: none; margin: 0 0 var(--s-8); padding: 0; }
+  .list { margin-bottom: var(--s-8); }
 </style>
