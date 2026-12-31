@@ -6,13 +6,13 @@ import Card from './Card.astro';
 import { getCover } from '../lib/covers';
 import type { CodeProjectItem } from '../lib/code-projects';
 
-interface Props { project: CodeProjectItem; index?: number; }
-const { project: p, index = 0 } = Astro.props;
+interface Props { project: CodeProjectItem; index?: number; hidden?: boolean; }
+const { project: p, index = 0, hidden } = Astro.props;
 const cover = getCover(p.slug);
 const initials = p.title.split(/\s+/).filter(Boolean).slice(0, 2).map((w) => w[0]).join('').toUpperCase();
 const status = p.caseStudy?.entry.data.status === 'live' ? 'Live' : p.caseStudy?.entry.data.status === 'prototype' ? 'Prototype' : p.caseStudy?.entry.data.status ? 'In development' : p.demo ? 'Live' : undefined;
 ---
-<Card tag="li" href={`/computer-science/${p.slug}`} label={p.title} class="project rise" style={`--i:${index}`}>
+<Card tag="li" href={`/computer-science/${p.slug}`} label={p.title} class="project rise" style={`--i:${index}`} hidden={hidden}>
   <div class="media">
     {cover
       ? <Image class="shot" src={cover} alt={`${p.title}`} widths={[420, 640, 900]} sizes="(min-width: 1024px) 24vw, (min-width: 640px) 45vw, 100vw" />

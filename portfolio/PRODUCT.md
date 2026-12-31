@@ -19,14 +19,14 @@ A tactile, soft-neumorphic interface with a dot-matrix typographic voice, near-b
 
 ## Pages and sections
 
-- **Home**: nav with a "Let's talk" button; hero (text left, contribution calendar right, a swappable slot for a photo); stats strip; featured project cards; services; contact call-to-action; footer.
+- **Home**: nav with a "Let's talk" button; hero (text left, contribution calendar right, a swappable slot for a photo); stats strip; the three newest projects with a Newest/Oldest sort; services; contact call-to-action; footer.
 - **Code**: all projects as cards; **case notes** per project with problem, role, stack, status and screenshot.
 - **Design** and **Photography**: Sanity-backed galleries with a photo viewer; **About**; **Contact**; **404**.
 
 ## Operating context
 
 - Static Astro 6 and Tailwind 4, deployed to Cloudflare Workers static assets.
-- Code projects are Markdown in `src/content/cs-projects/`; order and "featured" come from the README's Featured Projects list. 2D, 3D and photography come from Sanity, rebuilt on publish.
+- Code projects are Markdown in `src/content/cs-projects/`; the README's Featured Projects list decides which ones show, and `src/lib/project-dates.ts` holds each one's date for the Newest/Oldest sort (a project with no date sorts as newest). 2D, 3D and photography come from Sanity, rebuilt on publish.
 - The hero calendar reads `assets/contribution-days.json`, refreshed daily by `contribution-chart.yml`.
 - Project screenshots are taken from each project's own repository README and credited on the card (`coverRepo` in the case study front matter).
 
